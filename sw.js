@@ -1,4 +1,4 @@
-const CACHE_NAME = 'swr-v2.9-cache-v3';
+const CACHE_NAME = 'swr-v2.9-cache-v12';
 const ASSETS = [
   './',
   './index.html',

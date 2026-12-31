@@ -2,2087 +2,2083 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#120814" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<link rel="manifest" href="./manifest.json" />
-<link rel="apple-touch-icon" href="./icon-192.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Sissy Workout Roulette v2.9</title>
 <style>
   :root {
-    --bg: #0c0416;
-    --bg-accent: #240c3d;
-    --card: rgba(29, 13, 49, 0.94);
-    --card-2: rgba(41, 18, 69, 0.94);
-    --card-deep: rgba(15, 6, 28, 0.9);
-    --border: rgba(255, 77, 184, 0.3);
-    --border-soft: rgba(255, 255, 255, 0.11);
-    --pink: #ff2e97;
-    --pink-bright: #ff77c4;
-    --purple: #b84dff;
-    --purple-deep: #7b2cbf;
-    --pink-glow: rgba(255, 46, 151, 0.42);
-    --purple-glow: rgba(184, 77, 255, 0.38);
-    --text: #fdf2ff;
-    --muted: #c9addf;
-    --success: #38e08e;
-    --warn: #ffbe3b;
-    --danger: #ff4d6d;
-    --radius: 18px;
-    --radius-sm: 12px;
+    --bg: #120814;
+    --bg-card: #1e0e21;
+    --bg-elev: #2a142e;
+    --pink: #ff4fa3;
+    --pink-soft: #ff99cb;
+    --chrome: #d9dee6;
+    --chrome-dim: #9aa3b2;
+    --ok: #38e59d;
+    --warn: #ffbd4a;
+    --danger: #ff4f6d;
+    --border: rgba(255, 79, 163, 0.28);
+    --radius: 16px;
   }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at top, #28102d 0%, var(--bg) 55%);
+    color: var(--chrome);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background:
-      radial-gradient(circle at 12% 8%, rgba(255, 46, 151, 0.24), transparent 38%),
-      radial-gradient(circle at 88% 12%, rgba(184, 77, 255, 0.26), transparent 40%),
-      radial-gradient(circle at 50% 94%, rgba(255, 119, 196, 0.14), transparent 42%),
-      linear-gradient(160deg, #090312 0%, #19082b 52%, #0c0416 100%);
-    color: var(--text);
     min-height: 100vh;
-    padding: 16px;
-    line-height: 1.48;
-    -webkit-font-smoothing: antialiased;
   }
+  body { padding-bottom: 84px; }
+  .hidden { display: none !important; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 14px; }
+  h1, h2, h3 { margin: 0 0 8px; letter-spacing: 0.3px; }
+  h1 { font-size: 1.35rem; color: #fff; }
+  h2 { font-size: 1.05rem; color: var(--pink-soft); }
+  h3 { font-size: 0.92rem; color: var(--chrome); }
+  p { margin: 0 0 10px; line-height: 1.45; color: var(--chrome-dim); font-size: 0.9rem; }
 
-  .app {
-    max-width: 1020px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  /* Glossy Header */
-  header {
-    background: linear-gradient(140deg, rgba(255, 46, 151, 0.2), rgba(123, 44, 191, 0.26));
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 20px 22px;
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 28px rgba(184, 77, 255, 0.18), inset 0 1px 0 rgba(255,255,255,0.18);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-
-  header h1 {
-    font-size: clamp(1.55rem, 3vw, 2.1rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    background: linear-gradient(90deg, #ffd1ec, #ff4db8, #d896ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  header p {
-    color: var(--muted);
-    font-size: 0.92rem;
-    margin-top: 2px;
-  }
-
-  .status-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .pill {
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: var(--text);
-  }
-  .pill.pink { border-color: var(--pink); color: var(--pink-bright); background: rgba(255, 46, 151, 0.14); }
-  .pill.purple { border-color: var(--purple); color: #e4bdff; background: rgba(184, 77, 255, 0.16); }
-  .pill.green { border-color: var(--success); color: var(--success); background: rgba(56, 224, 142, 0.12); }
-  .pill.warn { border-color: var(--warn); color: var(--warn); background: rgba(255, 190, 59, 0.12); }
-  .pill.danger { border-color: var(--danger); color: #ffadc0; background: rgba(255, 77, 109, 0.16); }
-
-  /* Persistent Chastity Banner */
-  .chastity-banner {
-    display: none;
-    background: linear-gradient(90deg, rgba(255, 46, 110, 0.24), rgba(184, 77, 255, 0.24));
-    border: 1px solid var(--danger);
-    box-shadow: 0 0 24px rgba(255, 77, 109, 0.4);
-    border-radius: var(--radius);
-    padding: 14px 18px;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    animation: pulseGlow 2.4s ease-in-out infinite;
-  }
-  .chastity-banner.active {
-    display: flex;
-  }
-
-  @keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 14px rgba(255, 77, 109, 0.35), 0 0 28px rgba(184, 77, 255, 0.2); }
-    50% { box-shadow: 0 0 24px rgba(255, 77, 109, 0.72), 0 0 42px rgba(184, 77, 255, 0.42); }
-  }
-
-  /* Summary Strips */
-  .strip {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(18, 8, 20, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
     padding: 12px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-  }
-  .strip.punishment-strip {
-    border-color: rgba(255, 77, 109, 0.45);
-    background: linear-gradient(135deg, rgba(45, 10, 28, 0.92), rgba(29, 13, 49, 0.94));
-  }
-
-  .strip-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between;
     gap: 8px;
-    flex: 1;
   }
+  .brand { font-weight: 800; color: #fff; font-size: 0.98rem; letter-spacing: 0.4px; }
+  .brand span { color: var(--pink); }
+  .top-badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.4px;
+    background: rgba(255, 79, 163, 0.16); color: var(--pink-soft);
+    border: 1px solid var(--border);
+  }
+  .badge.ok { background: rgba(56, 229, 157, 0.15); color: var(--ok); border-color: rgba(56, 229, 157, 0.4); }
+  .badge.warn { background: rgba(255, 189, 74, 0.15); color: var(--warn); border-color: rgba(255, 189, 74, 0.4); }
+  .badge.danger { background: rgba(255, 79, 109, 0.18); color: #ff8fa3; border-color: rgba(255, 79, 109, 0.55); }
 
-  .mini-stat {
-    background: var(--card-deep);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-sm);
-    padding: 7px 12px;
-    min-width: 82px;
-    text-align: center;
-  }
-  .mini-stat .label {
-    font-size: 0.68rem;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 700;
-  }
-  .mini-stat .val {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: var(--pink-bright);
-  }
-  .mini-stat.warn .val { color: var(--warn); }
-  .mini-stat.danger .val { color: #ff859d; }
-
-  /* Navigation Tabs */
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    background: rgba(12, 4, 22, 0.72);
-    padding: 6px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 119, 196, 0.18);
-  }
-
-  .tab-btn {
-    flex: 1;
-    min-width: 120px;
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid transparent;
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-weight: 700;
-    font-size: 0.87rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .tab-btn:hover {
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.06);
-  }
-  .tab-btn.active {
-    background: linear-gradient(135deg, var(--pink), var(--purple));
-    color: #fff;
-    box-shadow: 0 0 18px var(--pink-glow);
-  }
-
-  .tab-panel {
-    display: none;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .tab-panel.active {
-    display: flex;
-  }
-
-  /* Cards */
   .card {
-    background: var(--card);
+    background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row > * { flex: 1; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  label { display: block; font-size: 0.76rem; color: var(--chrome-dim); margin: 8px 0 4px; font-weight: 600; }
+  input, select, textarea {
+    width: 100%; padding: 10px 11px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: #140917; color: #fff; font-size: 0.95rem;
+    outline: none;
+  }
+  input:focus, select:focus { border-color: var(--pink); }
+  input[type="range"] { padding: 0; accent-color: var(--pink); }
+
+  .btn {
+    width: 100%; padding: 12px 14px; border: none; border-radius: 12px;
+    background: linear-gradient(135deg, #ff4fa3, #d92b84);
+    color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 79, 163, 0.28);
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn.secondary {
+    background: var(--bg-elev); color: var(--chrome);
+    border: 1px solid rgba(255,255,255,0.14); box-shadow: none;
+  }
+  .btn.ok { background: linear-gradient(135deg, #27c785, #149964); }
+  .btn.danger { background: linear-gradient(135deg, #ff4f6d, #c92544); }
+  .btn.sm { padding: 8px 10px; font-size: 0.82rem; border-radius: 10px; }
+
+  .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 10px; }
+  .preset-btn {
+    background: #160a19; border: 1px solid rgba(255,255,255,0.14);
+    color: var(--chrome); border-radius: 12px; padding: 10px; text-align: left; cursor: pointer;
+  }
+  .preset-btn.active {
+    border-color: var(--pink);
+    background: rgba(255, 79, 163, 0.14);
+    box-shadow: 0 0 0 1px var(--pink) inset;
+  }
+  .preset-btn strong { display: block; font-size: 0.86rem; color: #fff; margin-bottom: 2px; }
+  .preset-btn small { display: block; font-size: 0.72rem; color: var(--chrome-dim); }
+
+  .stat-box {
+    background: #160a19; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 10px; text-align: center;
+  }
+  .stat-val { font-size: 1.18rem; font-weight: 800; color: #fff; }
+  .stat-lbl { font-size: 0.68rem; color: var(--chrome-dim); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .bar-bg {
+    height: 10px; background: #0d050f; border-radius: 999px;
+    overflow: hidden; border: 1px solid rgba(255,255,255,0.08); margin: 6px 0 4px;
+  }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #ff4fa3, #ff99cb); border-radius: 999px; transition: width 0.3s ease; }
+  .bar-fill.ok { background: linear-gradient(90deg, #27c785, #7bf2be); }
+
+  .gate-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 10px; border-radius: 10px; background: #160a19;
+    margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.08); font-size: 0.82rem;
+  }
+  .gate-row.unlocked { border-color: rgba(56, 229, 157, 0.45); }
+
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: rgba(18, 8, 20, 0.96);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  .nav button {
+    background: none; border: none; color: var(--chrome-dim);
+    font-size: 0.76rem; font-weight: 700; padding: 6px 14px; border-radius: 10px; cursor: pointer;
+  }
+  .nav button.active { color: #fff; background: rgba(255, 79, 163, 0.2); border: 1px solid var(--border); }
+
+  .step-dots { display: flex; gap: 6px; margin-bottom: 12px; }
+  .step-dot { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.12); }
+  .step-dot.active { background: var(--pink); }
+
+  .dice-box {
+    text-align: center; padding: 18px 14px; border-radius: 14px;
+    background: #160a19; border: 1px dashed var(--border); margin: 10px 0;
+  }
+  .timer-display { font-size: 2.2rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--chrome-dim); font-size: 0.8rem; }
+  .pink { color: var(--pink-soft); }
+  .note {
+    padding: 8px 10px; border-radius: 10px; font-size: 0.78rem;
+    background: rgba(255, 79, 163, 0.1); border: 1px solid var(--border); color: var(--chrome);
+    margin-top: 8px;
+  }
+  .toast {
+    position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
+    background: #2b1230; color: #fff; border: 1px solid var(--pink);
+    padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
   }
 
-  .card h2 {
-    font-size: 1.15rem;
-    margin-bottom: 8px;
-    color: var(--pink-bright);
+  .check-item {
+    background: #160a19;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+  }
+  .check-item.done { border-color: rgba(56, 229, 157, 0.45); }
+  .check-item-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
     gap: 8px;
   }
-
-  .card h3 {
-    font-size: 0.98rem;
-    margin: 14px 0 6px;
-    color: #e4bdff;
-  }
-
-  .subtext {
-    font-size: 0.86rem;
-    color: var(--muted);
-  }
-
-  /* Buttons */
-  .btn {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, var(--pink), var(--purple));
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    padding: 10px 16px;
-    font-weight: 700;
-    font-size: 0.88rem;
-    cursor: pointer;
-    transition: transform 0.14s ease, box-shadow 0.16s ease, opacity 0.16s ease;
-    box-shadow: 0 4px 16px rgba(255, 46, 151, 0.32);
-  }
-  .btn::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 50% 0;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.26), rgba(255,255,255,0.02));
-    pointer-events: none;
-  }
-  .btn:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 22px rgba(255, 46, 151, 0.5);
-  }
-  .btn:active:not(:disabled) { transform: translateY(1px); }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
-  .btn.secondary { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: none; }
-  .btn.purple { background: linear-gradient(135deg, var(--purple-deep), var(--purple)); box-shadow: 0 4px 14px var(--purple-glow); }
-  .btn.danger { background: linear-gradient(135deg, #d90429, #ff4d6d); box-shadow: 0 4px 14px rgba(255, 77, 109, 0.35); }
-  .btn.success { background: linear-gradient(135deg, #1b9963, #38e08e); box-shadow: 0 4px 14px rgba(56, 224, 142, 0.28); color: #052315; }
-  .btn.small { padding: 6px 12px; font-size: 0.79rem; border-radius: 10px; }
-
-  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-  /* Expandable "more ▸ / less ▾" */
-  .more-btn {
-    display: inline-flex;
+  .check-item label {
+    display: flex;
     align-items: center;
-    gap: 4px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 119, 196, 0.35);
-    color: var(--pink-bright);
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--chrome);
+    flex: 1;
+    font-weight: 500;
+  }
+  .check-item.done label {
+    color: var(--ok);
+    text-decoration: line-through;
+    opacity: 0.8;
+  }
+  .check-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--pink);
+    flex: none;
+    margin: 0;
+  }
+  .more-btn {
+    background: rgba(255, 79, 163, 0.14);
+    border: 1px solid var(--border);
+    color: var(--pink-soft);
     border-radius: 8px;
-    padding: 4px 8px;
-    font-size: 0.74rem;
+    padding: 3px 8px;
+    font-size: 0.72rem;
     font-weight: 700;
     cursor: pointer;
-    flex-shrink: 0;
+    flex: none;
+    white-space: nowrap;
   }
-  .more-btn:hover { background: rgba(255, 46, 151, 0.18); border-color: var(--pink); }
-
+  .more-btn:hover { background: rgba(255, 79, 163, 0.25); }
   .more-panel {
     display: none;
-    margin-top: 8px;
-    padding: 10px 12px;
-    background: rgba(12, 4, 22, 0.85);
-    border: 1px solid rgba(184, 77, 255, 0.32);
+    margin-top: 7px;
+    padding: 8px 10px;
+    background: #0e0610;
+    border: 1px solid rgba(255, 79, 163, 0.24);
     border-left: 3px solid var(--pink);
-    border-radius: 10px;
-    font-size: 0.82rem;
-    color: #f0e2ff;
-    text-align: left;
-    width: 100%;
-  }
-  .more-panel.open { display: block; animation: fadeIn 0.18s ease; }
-  .more-panel strong { color: var(--pink-bright); }
-  .more-panel .cue-line { margin-top: 4px; color: var(--muted); font-size: 0.79rem; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Checklists */
-  .checklist { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 12px; }
-  .check-card {
-    background: var(--card-2);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-  }
-  .check-card.done { border-color: var(--success); background: rgba(56, 224, 142, 0.08); }
-  .check-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .check-label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 200px; cursor: pointer; }
-  .check-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--pink); cursor: pointer; flex-shrink: 0; }
-  .check-card.done .check-text { text-decoration: line-through; color: var(--muted); }
-
-  .callout {
-    background: rgba(184, 77, 255, 0.14);
-    border-left: 3px solid var(--purple);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 0.85rem;
-    color: #ecd9ff;
-    margin-top: 10px;
-  }
-  .callout.danger { background: rgba(255, 77, 109, 0.14); border-left-color: var(--danger); color: #ffd4dc; }
-  .callout.success { background: rgba(56, 224, 142, 0.12); border-left-color: var(--success); color: #c9ffe3; }
-
-  /* Timer Box */
-  .timer-box {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-  }
-  .timer-display {
-    font-size: 2rem;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    color: var(--pink-bright);
-    text-shadow: 0 0 14px var(--pink-glow);
-    min-width: 100px;
-  }
-
-  /* Progress Bar & Modifier Chips */
-  .progress-bar-bg {
-    width: 100%;
-    height: 13px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
-    overflow: hidden;
-    margin: 8px 0;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--pink), var(--purple));
-    width: 0%;
-    transition: width 0.3s ease;
-  }
-  .modifiers-active { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .mod-chip {
-    background: rgba(255, 46, 151, 0.16);
-    border: 1px solid var(--pink);
-    border-radius: 999px;
-    padding: 4px 11px;
+    border-radius: 8px;
     font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--pink-bright);
+    color: #e6d8ec;
+    line-height: 1.4;
+    text-align: left;
   }
+  .more-panel.open { display: block; }
+  .more-panel strong { color: var(--pink-soft); }
 
-  /* Dice Grid */
-  .dice-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-    gap: 14px;
-  }
-  .die-card {
-    background: var(--card-2);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 10px;
-  }
-  .die-card h3 { margin: 0; color: var(--text); font-size: 1rem; }
 
-  .die-svg-wrap {
-    width: 80px;
-    height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .die-svg-wrap.rolling { animation: spinDie 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
-  @keyframes spinDie {
-    0% { transform: rotate(0deg) scale(1); }
-    45% { transform: rotate(180deg) scale(1.14); }
-    100% { transform: rotate(360deg) scale(1); }
-  }
-  .die-badge {
-    position: absolute;
-    bottom: -4px;
-    right: -4px;
-    background: #0c0416;
-    border: 1.5px solid var(--pink);
-    color: #fff;
-    font-size: 0.72rem;
-    font-weight: 800;
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .die-result {
-    font-size: 0.89rem;
-    color: var(--muted);
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 6px;
-    width: 100%;
-  }
-  .die-result strong { color: var(--text); }
-
-  .y-action-box {
-    width: 100%;
-    background: rgba(12, 4, 22, 0.78);
-    border: 1px solid rgba(255, 119, 196, 0.28);
-    border-radius: 12px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  /* Punishment Queue Cards */
-  .punish-list { display: flex; flex-direction: column; gap: 12px; }
   .punish-card {
-    background: var(--card-2);
-    border: 1px solid rgba(255, 77, 109, 0.38);
-    border-radius: var(--radius-sm);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    background: #160a19;
+    border: 1px solid rgba(255, 79, 109, 0.4);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
   }
-  .punish-card.redeemed, .punish-card.completed {
-    border-color: rgba(56, 224, 142, 0.35);
-    opacity: 0.76;
+  .punish-card.completed {
+    border-color: rgba(56, 229, 157, 0.35);
+    opacity: 0.7;
   }
   .punish-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+    margin-bottom: 6px;
+  }
+  .punish-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .p-tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 0.76rem;
+    color: var(--chrome);
   }
   .punish-timer {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     font-weight: 800;
     color: var(--warn);
   }
-  .punish-breakdown {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 0.84rem;
-  }
-  .p-tag {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 8px;
-    padding: 4px 9px;
-  }
-
-  .tier-badge {
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(184, 77, 255, 0.22);
-    border: 1px solid var(--purple);
-    color: #e8cbff;
-  }
-
-  /* Rules Tables */
-  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: top; }
-  th { color: var(--pink-bright); font-weight: 700; background: rgba(255, 255, 255, 0.03); }
-  tr.struck td { text-decoration: line-through; color: var(--muted); opacity: 0.65; }
-
-  .removed-tag {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-size: 0.68rem;
-    font-weight: 800;
-    background: rgba(255, 77, 109, 0.25);
-    border: 1px solid var(--danger);
-    color: #ffc2cd;
-    text-decoration: none;
-  }
-
-  /* Log */
-  .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 400px; overflow-y: auto; }
-  .log-item {
-    background: var(--card-2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 9px 12px;
-    font-size: 0.84rem;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .log-item .time { color: var(--muted); font-size: 0.75rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-
-  /* Modal */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(8, 2, 16, 0.82);
-    backdrop-filter: blur(5px);
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    padding: 16px;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--card);
-    border: 1px solid var(--pink);
-    border-radius: var(--radius);
-    max-width: 440px;
-    width: 100%;
-    padding: 22px;
-    box-shadow: 0 0 34px rgba(255, 46, 151, 0.35);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .modal h3 { color: var(--pink-bright); font-size: 1.2rem; }
-
-  textarea.json-box {
-    width: 100%;
-    min-height: 92px;
-    background: #0c0416;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 10px;
-    color: var(--text);
-    padding: 10px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78rem;
-  }
-
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: rgba(18, 6, 32, 0.96);
-    border: 1px solid var(--pink);
-    box-shadow: 0 0 22px var(--pink-glow);
-    color: var(--text);
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.22s ease, transform 0.22s ease;
-    z-index: 1000;
-    text-align: center;
-    max-width: 90vw;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  .pill-btn {
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.16s ease;
-  }
-  .pill-btn:hover { background: rgba(255, 46, 151, 0.22); border-color: var(--pink); }
-  .pill-btn.active { background: rgba(56, 224, 142, 0.18); border-color: var(--success); color: var(--success); }
 
 </style>
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#120814" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="SWR v2.9" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
 </head>
 <body>
-<div class="app">
 
-  <!-- HEADER -->
-  <header>
-    <div>
-      <h1>Sissy Workout Roulette</h1>
-      <p>Hey Sissy! Ready to work out? We can hit the showers together afterwards!</p>
-    </div>
-    <div class="status-pills">
-      <span class="pill purple" id="hdrTier">Tier 1 (Sessions 1–12)</span>
-      <span class="pill pink" id="hdrSessions">Completed: 0</span>
-      <span class="pill green" id="hdrSaveStatus">Auto-saved</span>
-      <button type="button" class="pill-btn" id="btnWakeLock">Wake Lock: OFF</button>
-      <button type="button" class="pill-btn" id="btnMailtoBackup">📧 Email Backup</button>
-    </div>
-  </header>
-
-  <!-- PERSISTENT CHASTITY RULE BANNER -->
-  <div class="chastity-banner" id="chastityBanner">
-    <div>
-      <strong>🔒 CHASTITY RULE ACTIVE</strong> — Rewards 1 &amp; 4 are removed forever. Die Y strictly rolls <strong>2, 3, 5, 6</strong>, and Die X swaps Chastity for tiered <strong>Plapping</strong>!
-    </div>
-    <button class="btn danger small" data-open-modal="clear">Clear Roll Memory</button>
+<div class="topbar">
+  <div class="brand">Sissy Workout <span>Roulette</span> <small class="muted">v2.9</small></div>
+  <div class="top-badges">
+    <span id="topMeasureBadge" class="badge warn hidden">MEASURE DUE</span>
+    <span id="topMissedBadge" class="badge danger hidden">MISSED DAY</span>
+    <span id="topTierBadge" class="badge">TIER 1</span>
   </div>
+</div>
 
-  <!-- LATEST ROLLS SUMMARY STRIP -->
-  <div class="strip">
-    <div class="strip-grid">
-      <div class="mini-stat"><div class="label">Die V</div><div class="val" id="lastV">—</div></div>
-      <div class="mini-stat"><div class="label">Die W</div><div class="val" id="lastW">—</div></div>
-      <div class="mini-stat"><div class="label">Die X</div><div class="val" id="lastX">—</div></div>
-      <div class="mini-stat"><div class="label">Die Y</div><div class="val" id="lastY">—</div></div>
-      <div class="mini-stat"><div class="label">Die Z</div><div class="val" id="lastZ">—</div></div>
-    </div>
-    <button class="btn secondary small" data-open-modal="clear">Clear Roll Memory</button>
-  </div>
+<div id="toast" class="toast hidden"></div>
 
-  <!-- TOTAL ACTIVE PUNISHMENT SUMMARY STRIP -->
-  <div class="strip punishment-strip">
-    <div class="strip-grid">
-      <div class="mini-stat danger"><div class="label">Owed Plaps</div><div class="val" id="sumPlapsTop">0</div></div>
-      <div class="mini-stat warn"><div class="label">Butt Plug Hrs</div><div class="val" id="sumPlugTop">0h</div></div>
-      <div class="mini-stat warn"><div class="label">Sissy Clothes Hrs</div><div class="val" id="sumClothesTop">0h</div></div>
-      <div class="mini-stat danger"><div class="label">Chastity Hrs</div><div class="val" id="sumChastityTop">0h</div></div>
-    </div>
-    <span class="pill danger" id="activePunishCountBadge">0 Active</span>
-  </div>
+<!-- ==================== SETUP WIZARD (MISTRESS HAND-OVER) ==================== -->
+<div id="setupView" class="wrap hidden">
+  <div class="card">
+    <div class="step-dots" id="setupDots"></div>
+    <h1 id="setupTitle">Mistress Hand-Over Setup</h1>
+    <p id="setupSub">Complete setup before handing the device to your Sissy.</p>
 
-  <!-- TABS -->
-  <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="guided">Guided Workout</button>
-    <button class="tab-btn" data-tab="freeroll">Free Roll &amp; Admin</button>
-    <button class="tab-btn" data-tab="punishments">Active Punishments</button>
-    <button class="tab-btn" data-tab="rules">Rules &amp; Tiers</button>
-    <button class="tab-btn" data-tab="log">Log &amp; Backup</button>
-  </nav>
-
-  <!-- ==================== TAB 1: GUIDED WORKOUT ==================== -->
-  <section class="tab-panel active" id="tab-guided">
-
-    <!-- RULE 0 -->
-    <div class="card">
-      <h2>
-        <span>Rule 0 — Mandatory Core &amp; Glute Warm-Up</span>
-        <span class="tier-badge" id="warmupStatusBadge">0 / 5 Checked</span>
-      </h2>
-      <p class="subtext">
-        Complete and check off all 5 dynamic movements to unlock Die V (Set Count) and Die W (Workout). Tap <strong>more ▸</strong> for form cues.
-      </p>
-      <div class="checklist" id="warmupList"></div>
-      <div class="btn-row">
-        <button class="btn secondary small" data-preset="20">⏱ 20s Plank Timer</button>
-        <button class="btn secondary small" data-preset="60">⏱ 60s Split-Session Reset</button>
-        <button class="btn purple small" id="btnToggleSkipWarmup">Admin Override: Unlock Dice</button>
-      </div>
-      <div class="callout">
-        <strong>Split-Session Rule:</strong> If you pause a workout and finish remaining sets later the same day (after sitting or driving), repeat the Cat-Cow Stretches and Hip Circles for 60 seconds before starting your next set.
-      </div>
+    <!-- Step 1: Security -->
+    <div class="setup-step" data-step="0">
+      <label>Mistress Display Name</label>
+      <input id="sMistress" type="text" placeholder="Mistress" value="Mistress" />
+      <label>Sissy Display Name</label>
+      <input id="sSissy" type="text" placeholder="Sissy" value="Sissy" />
+      <label>Admin Password (SHA-256 locked)</label>
+      <input id="sPass" type="password" placeholder="Create Mistress password" />
+      <label>Confirm Password</label>
+      <input id="sPass2" type="password" placeholder="Repeat password" />
+      <div class="note">Keep this password private. The Sissy-facing Body tab is strictly read-only.</div>
     </div>
 
-    <!-- SESSION PROGRESS -->
-    <div class="card">
-      <h2>
-        <span>Session Progress</span>
-        <span id="sessionSetLabel" class="tier-badge">Roll Die V to start</span>
-      </h2>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="sessionProgressFill"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:0.84rem;color:var(--muted);">
-        <span id="recoveryStatus">Aim for 2–3 sessions per week with 48h rest between them.</span>
-        <span id="tier4ModLabel" style="color:var(--warn);font-weight:700;"></span>
-      </div>
-      <div class="modifiers-active" id="activeModifiers"></div>
-      <div class="btn-row" style="margin-top:12px;">
-        <button class="btn" id="btnCompleteSet" disabled>✅ Complete Current Set</button>
-        <button class="btn secondary" id="btnFinishSession" disabled>🎉 Finish Session (+1 Completed)</button>
-        <button class="btn secondary small" id="btnResetSession">Reset Session Only</button>
-      </div>
-    </div>
-
-    <!-- GENERAL COUNTDOWN TIMER -->
-    <div class="timer-box">
-      <div style="display:flex;align-items:center;gap:14px;">
-        <div class="timer-display" id="timerDisplay">00:30</div>
+    <!-- Step 2: Frame & Current Measurements -->
+    <div class="setup-step hidden" data-step="1">
+      <div class="grid2">
         <div>
-          <div style="font-weight:700;">Countdown Timer</div>
-          <div style="font-size:0.8rem;color:var(--muted);" id="timerHint">Ready</div>
+          <label>Height (ft)</label>
+          <select id="sHtFt">
+            <option value="4">4 ft</option>
+            <option value="5" selected>5 ft</option>
+            <option value="6">6 ft</option>
+          </select>
+        </div>
+        <div>
+          <label>Height (in)</label>
+          <select id="sHtIn">
+            <option value="0">0 in</option><option value="1">1 in</option><option value="2">2 in</option>
+            <option value="3">3 in</option><option value="4">4 in</option><option value="5">5 in</option>
+            <option value="6">6 in</option><option value="7" selected>7 in</option><option value="8">8 in</option>
+            <option value="9">9 in</option><option value="10">10 in</option><option value="11">11 in</option>
+          </select>
         </div>
       </div>
-      <div class="btn-row">
-        <button class="btn secondary small" data-preset="20">20s</button>
-        <button class="btn secondary small" data-preset="30">30s</button>
-        <button class="btn secondary small" data-preset="45">45s</button>
-        <button class="btn secondary small" data-preset="60">60s</button>
-        <button class="btn secondary small" data-preset="90">90s</button>
-        <button class="btn secondary small" data-preset="180">3m</button>
-        <button class="btn small" id="btnTimerToggle">Start</button>
-        <button class="btn secondary small" id="btnTimerReset">Reset</button>
+      <div class="note" id="sHtNote">Height Modifier: 1.015× (calibrated at 5'6" = 1.00×)</div>
+      <div class="grid2">
+        <div><label>Start Weight (lbs)</label><input id="sWStart" type="number" step="0.1" value="195" /></div>
+        <div><label>Start Waist (in)</label><input id="sWaistStart" type="number" step="0.25" value="38" /></div>
       </div>
+      <div class="grid2">
+        <div><label>Start Hips / Butt (in)</label><input id="sHipStart" type="number" step="0.25" value="42" /></div>
+        <div><label>Under Bust (in)</label><input id="sUBStart" type="number" step="0.25" value="44.25" /></div>
+      </div>
+      <label>Current Bust (in)</label>
+      <input id="sBustStart" type="number" step="0.25" value="49.25" />
+      <div class="note">Current US Bra Size Estimate: <strong id="sBraNow" class="pink">—</strong></div>
     </div>
 
-    <!-- GUIDED DICE -->
-    <div class="dice-grid">
-      <div class="die-card">
-        <h3>Die V — Set Count</h3>
-        <div class="die-svg-wrap" id="svgWrap-gV"></div>
-        <div class="die-result" id="res-gV">Complete Rule 0 warm-up to unlock.</div>
-        <button class="btn" id="btnRollGV">🎲 Roll V</button>
+    <!-- Step 3: Archetype & Goal Targets -->
+    <div class="setup-step hidden" data-step="2">
+      <label>Sissy Body Outcome Preset (scales with height)</label>
+      <div class="preset-grid" id="sPresetGrid"></div>
+
+      <div id="sBimboDiffWrap" class="hidden">
+        <label>Bimbo Bust − Under Bust Goal: <strong id="sBimboDiffLbl" class="pink">+9"</strong></label>
+        <input id="sBimboDiff" type="range" min="6" max="25" step="0.5" value="9" />
       </div>
-      <div class="die-card">
-        <h3>Die W — Workout</h3>
-        <div class="die-svg-wrap" id="svgWrap-gW"></div>
-        <div class="die-result" id="res-gW">Complete Rule 0 warm-up to unlock.</div>
-        <button class="btn" id="btnRollGW">🎲 Roll W</button>
+
+      <div class="grid2">
+        <div><label>Goal Waist (in)</label><input id="sWaistGoal" type="number" step="0.25" value="34" /></div>
+        <div><label>Goal Hips / Butt (in)</label><input id="sHipGoal" type="number" step="0.25" value="54" /></div>
       </div>
-      <div class="die-card">
-        <h3>Die Z — Between Sets</h3>
-        <div class="die-svg-wrap" id="svgWrap-gZ"></div>
-        <div class="die-result" id="res-gZ">Roll between every set.</div>
-        <button class="btn purple" id="btnRollGZ">🎲 Roll Z</button>
+      <div class="grid2">
+        <div><label>Goal Under Bust (in, auto-scales)</label><input id="sUBGoal" type="number" step="0.25" value="42.5" /></div>
+        <div><label>Goal Bust − Under Bust (in)</label><input id="sBustDiffGoal" type="number" step="0.5" value="9" /></div>
       </div>
-      <div class="die-card">
-        <h3>Die X — Punishment</h3>
-        <div class="die-svg-wrap" id="svgWrap-gX"></div>
-        <div class="die-result" id="res-gX">Roll if you give up!</div>
-        <button class="btn danger" id="btnRollGX">🎲 Roll X</button>
-      </div>
-      <div class="die-card">
-        <h3>Die Y — Reward</h3>
-        <div class="die-svg-wrap" id="svgWrap-gY"></div>
-        <div class="die-result" id="res-gY">Roll if you complete all sets!</div>
-        <div id="reward1LockWrap" style="display:none;width:100%;">
-          <button class="btn danger small" style="width:100%;" id="btnLockReward1">🔒 Mark Reward 1 Completed &amp; Lock Permanently</button>
+      <label>Goal Weight (lbs)</label>
+      <input id="sWGoal" type="number" step="0.5" value="180" />
+      <div class="note">Target US Bra Size Estimate: <strong id="sBraGoal" class="pink">—</strong></div>
+    </div>
+
+    <!-- Step 4: HRT Regimen -->
+    <div class="setup-step hidden" data-step="3">
+      <h3>Estrogen</h3>
+      <div class="grid3">
+        <div><label>Dose</label><input id="sEDose" type="number" step="0.01" value="0.25" /></div>
+        <div><label>Unit</label>
+          <select id="sEUnit">
+            <option value="mg">mg</option>
+            <option value="mL" selected>mL</option>
+            <option value="mcg">mcg</option>
+            <option value="pump">pump</option>
+          </select>
         </div>
-        <div id="yTimedBoxGuided" style="display:none;width:100%;"></div>
-        <button class="btn" id="btnRollGY">🎲 Roll Y</button>
+        <div><label>Route</label>
+          <select id="sERoute">
+            <option value="Injection IM">Injection IM</option>
+            <option value="Injection SubQ" selected>Injection SubQ</option>
+            <option value="Oral">Oral</option>
+            <option value="Sublingual">Sublingual</option>
+            <option value="Patch">Patch</option>
+            <option value="Gel">Gel</option>
+          </select>
+        </div>
       </div>
+      <label>Estrogen Schedule</label>
+      <input id="sESched" type="text" value="Every 7 days" />
+
+      <h3 style="margin-top:12px;">Progesterone</h3>
+      <div class="grid3">
+        <div><label>Dose</label><input id="sPDose" type="number" step="0.01" value="100" /></div>
+        <div><label>Unit</label>
+          <select id="sPUnit">
+            <option value="mg" selected>mg</option>
+            <option value="mL">mL</option>
+            <option value="mcg">mcg</option>
+          </select>
+        </div>
+        <div><label>Route</label>
+          <select id="sPRoute">
+            <option value="Oral">Oral</option>
+            <option value="Rectal">Rectal</option>
+            <option value="Injection IM">Injection IM</option>
+            <option value="Injection SubQ">Injection SubQ</option>
+          </select>
+        </div>
+      </div>
+      <label>Progesterone Schedule</label>
+      <input id="sPSched" type="text" value="Nightly" />
     </div>
 
-    <!-- RULE 0.5 -->
-    <div class="card">
-      <h2>
-        <span>Rule 0.5 — Post-Workout Deep Flexibility Routine (~10 mins)</span>
-        <span class="tier-badge" id="flexStatusBadge">0 / 7 Checked</span>
-      </h2>
-      <p class="subtext">
-        Perform right after your workout (or after a warm shower) to build hip opening, inner-thigh mobility, and lower-back arching flexibility in the first 4–6 weeks. Tap <strong>more ▸</strong> for form cues.
-      </p>
-      <div class="checklist" id="flexList"></div>
-      <div class="btn-row">
-        <button class="btn secondary small" id="btnResetFlex">Reset Flexibility Checklist</button>
-      </div>
+    <!-- Step 5: Rules, Frequency & Check-in -->
+    <div class="setup-step hidden" data-step="4">
+      <label>Permanent Chastity Rule</label>
+      <select id="sChastity">
+        <option value="on" selected>Enforced — Always Locked</option>
+        <option value="off">Optional / Mistress Discretion</option>
+      </select>
+      <label>Workout Frequency (days per week — Mistress sets schedule)</label>
+      <select id="sFreq">
+        <option value="1">1 day / week (allow up to 7 days between workouts)</option>
+        <option value="2">2 days / week (allow up to 4 days between workouts)</option>
+        <option value="3" selected>3 days / week (allow up to 3 days between workouts)</option>
+        <option value="4">4 days / week (allow up to 2 days between workouts)</option>
+        <option value="5">5 days / week (allow up to 2 days between workouts)</option>
+        <option value="6">6 days / week (max 1 day rest)</option>
+        <option value="7">7 days / week (daily — no missed days)</option>
+      </select>
+      <label>Body Measurement Frequency (how often Mistress measures)</label>
+      <select id="sMeasureFreq">
+        <option value="7">Weekly (every 7 days)</option>
+        <option value="14" selected>Biweekly (every 14 days)</option>
+        <option value="30">Monthly (every 30 days)</option>
+        <option value="90">Quarterly (every 90 days)</option>
+      </select>
+      <label>Mandatory Daily Check-In Time</label>
+      <input id="sCheckTime" type="time" value="20:00" />
+      <label>Mistress Contact Email (for mailto: reports)</label>
+      <input id="sEmail" type="email" placeholder="mistress@example.com" />
     </div>
 
-  </section>
-
-  <!-- ==================== TAB 2: FREE ROLL & ADMIN ==================== -->
-  <section class="tab-panel" id="tab-freeroll">
-    <div class="card">
-      <h2>Test / Admin Panel</h2>
-      <p class="subtext" style="margin-bottom:10px;">
-        Jump to any tier, test the permanent Chastity Rule lockout, roll the Tier 4 modifier, or clear roll memory.
-      </p>
-      <div class="btn-row">
-        <button class="btn secondary small" data-set-sessions="0">Tier 1 (0 Done)</button>
-        <button class="btn secondary small" data-set-sessions="12">Tier 2 (12 Done)</button>
-        <button class="btn secondary small" data-set-sessions="36">Tier 3 (36 Done)</button>
-        <button class="btn secondary small" data-set-sessions="72">Tier 4 (72 Done)</button>
-        <button class="btn purple small" id="btnForceY1">Force Roll 1 on Y (Test)</button>
-        <button class="btn danger small" id="btnToggleChastityAdmin">Toggle Chastity Rule</button>
-        <button class="btn danger small" data-open-modal="clear">Clear Roll Memory</button>
-      </div>
-      <div class="btn-row" style="margin-top:10px;">
-        <span class="subtext">Tier 4 Intensity Modifier:</span>
-        <button class="btn secondary small" id="btnRollTier4Mod">Roll Modifier</button>
-        <button class="btn secondary small" id="btnClearTier4Mod">Clear</button>
-      </div>
+    <!-- Step 6: Review & Lock -->
+    <div class="setup-step hidden" data-step="5">
+      <h3>Auto-Calculated Tier Gate Checkpoints (10% / 30% / 60% / 95%)</h3>
+      <div id="sGatePreview"></div>
+      <div class="note">Once you tap <strong>Lock & Hand Over</strong>, the device opens to the Sissy view. All metrics, goals, frequencies, HRT, and tier approvals require your password.</div>
     </div>
 
-    <div class="dice-grid">
-      <div class="die-card">
-        <h3>Die V — Set Count</h3>
-        <div class="die-svg-wrap" id="svgWrap-fV"></div>
-        <div class="die-result" id="res-fV">Free roll anytime.</div>
-        <button class="btn" id="btnRollFV">🎲 Roll V</button>
-      </div>
-      <div class="die-card">
-        <h3>Die W — Workout</h3>
-        <div class="die-svg-wrap" id="svgWrap-fW"></div>
-        <div class="die-result" id="res-fW">Free roll anytime.</div>
-        <button class="btn" id="btnRollFW">🎲 Roll W</button>
-      </div>
-      <div class="die-card">
-        <h3>Die X — Punishment</h3>
-        <div class="die-svg-wrap" id="svgWrap-fX"></div>
-        <div class="die-result" id="res-fX">Scales with Tier &amp; Chastity Rule.</div>
-        <button class="btn danger" id="btnRollFX">🎲 Roll X</button>
-      </div>
-      <div class="die-card">
-        <h3>Die Y — Reward</h3>
-        <div class="die-svg-wrap" id="svgWrap-fY"></div>
-        <div class="die-result" id="res-fY">Free roll anytime.</div>
-        <button class="btn" id="btnRollFY">🎲 Roll Y</button>
-      </div>
-      <div class="die-card">
-        <h3>Die Z — Between Sets</h3>
-        <div class="die-svg-wrap" id="svgWrap-fZ"></div>
-        <div class="die-result" id="res-fZ">Free roll anytime.</div>
-        <button class="btn purple" id="btnRollFZ">🎲 Roll Z</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 3: ACTIVE PUNISHMENTS ==================== -->
-  <section class="tab-panel" id="tab-punishments">
-    <div class="card">
-      <h2>
-        <span>Active Punishment Queue &amp; Live Duration Tracker</span>
-        <span class="tier-badge" id="redemptionOddsBadge">Tier 1 Redemption: 2–6 clears (83%)</span>
-      </h2>
-      <p class="subtext">
-        Every failed timed Die Y reward (<strong>Die X × actual Die V face value</strong>) and every Die Y roll of 6 (<strong>Die X × 6</strong>) stacks here. Hour-based punishments count down live while running.
-      </p>
-      <div class="btn-row" style="margin:12px 0;">
-        <button class="btn success small" id="btnRollRedemptionTab" disabled>🎲 Roll for Redemption (Win Reward First)</button>
-        <button class="btn secondary small" id="btnClearFinishedPunish">Remove Completed/Redeemed from List</button>
-      </div>
-      <div id="redemptionResultBox"></div>
-      <div class="punish-list" id="punishList"></div>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 4: RULES & TIERS ==================== -->
-  <section class="tab-panel" id="tab-rules">
-    <div class="card">
-      <h2>Rule 0 — Mandatory Core &amp; Glute Warm-Up</h2>
-      <p class="subtext">Before rolling Die V or Die W, complete all 5 items. Tap <strong>more ▸</strong> for form instructions.</p>
-      <div class="checklist" id="rulesWarmupList"></div>
-      <div class="callout">
-        <strong>Split-Session Rule:</strong> If you pause a workout and finish remaining sets later the same day (after sitting or driving), repeat the Cat-Cow Stretches and Hip Circles for 60 seconds before starting your next set.
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Rule 0.5 — Post-Workout Deep Flexibility Routine (~10 mins)</h2>
-      <p class="subtext">Perform after your workout or after a warm shower. Tap <strong>more ▸</strong> for cues &amp; breathing tips.</p>
-      <div class="checklist" id="rulesFlexList"></div>
-    </div>
-
-    <div class="card">
-      <h2>Active Tier Tables <span class="tier-badge" id="rulesTierBadge">Tier 1</span></h2>
-
-      <h3>Die V — Set Count</h3>
-      <table id="tableV"><thead><tr><th>Roll</th><th>Sets</th></tr></thead><tbody></tbody></table>
-
-      <h3>Die W — Exercise Pool (Tap more ▸ for exercise cues)</h3>
-      <table id="tableW"><thead><tr><th>Roll</th><th>Exercises &amp; Form Guide</th></tr></thead><tbody></tbody></table>
-
-      <h3>Tier 4 — Reps &amp; Intensity Modifier (Sessions 72+ | Month 6+)</h3>
-      <table id="tableT4"><thead><tr><th>Roll</th><th>Modifier</th></tr></thead><tbody></tbody></table>
-    </div>
-
-    <div class="card">
-      <h2>Die X — Punishment <span class="tier-badge" id="rulesXModeBadge">Standard Mode</span></h2>
-      <p class="subtext" style="margin-bottom:6px;">
-        Butt Plug time doubles each tier (<strong>4h → 8h → 16h → 32h</strong>). Sissy Clothes duration doubles each tier (<strong>24h → 48h → 96h → 192h</strong>). Once the permanent Chastity Rule is active, Chastity is swapped for tiered Plapping (<strong>25 → 50 → 100 → 200 Plaps</strong>).
-      </p>
-      <table id="tableX"><thead><tr><th>Roll</th><th>Punishment</th></tr></thead><tbody></tbody></table>
-
-      <h3>Die Y — Reward (Timed Win/Fail + Redemption Scale)</h3>
-      <p class="subtext" style="margin-bottom:6px;">
-        Rolls 1–5 have a time limit: <strong>10m</strong> (Tier 1) → <strong>5m</strong> (Tier 2) → <strong>2m</strong> (Tier 3) → <strong>1m</strong> (Tier 4). Failing multiplies Die X by your <strong>actual Die V face value (1–6)</strong>. Winning unlocks a tiered redemption roll to clear a previous failed reward (Tier 1: <strong>2–6</strong>, Tier 2: <strong>3–6</strong>, Tier 3: <strong>4–6</strong>, Tier 4: <strong>5–6</strong>). Rolling <strong>6</strong> applies an automatic <strong>×6</strong> multiplier on Die X.
-      </p>
-      <table id="tableY"><thead><tr><th>Roll</th><th>Reward</th></tr></thead><tbody></tbody></table>
-
-      <h3>Die Z — Between Every Set</h3>
-      <table id="tableZ"><thead><tr><th>Roll</th><th>Modifier</th></tr></thead><tbody></tbody></table>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 5: LOG & BACKUP ==================== -->
-  <section class="tab-panel" id="tab-log">
-    <div class="card">
-      <h2>Roll History Log</h2>
-      <div class="btn-row" style="margin-bottom:10px;">
-        <button class="btn secondary small" id="btnResetSession2">Reset Session Only</button>
-        <button class="btn danger small" data-open-modal="clear">Clear All Roll Memory &amp; Unlock Rule</button>
-      </div>
-      <div class="log-list" id="logList"></div>
-    </div>
-
-    <div class="card">
-      <h2>Export / Import JSON Backup</h2>
-      <div class="btn-row" style="margin-bottom:10px;">
-        <button class="btn small" id="btnExportJson">Export / Refresh JSON</button>
-        <button class="btn secondary small" id="btnCopyJson">Copy JSON</button>
-        <button class="btn purple small" id="btnImportJson">Import JSON</button>
-        <button class="btn success small" id="btnMailtoBackupLog">📧 Send via Email (mailto:)</button>
-      </div>
-      <textarea class="json-box" id="jsonBox" placeholder="Click Export to generate backup JSON, or paste backup JSON here and click Import."></textarea>
-      <div id="jsonStatus" style="font-size:0.8rem;color:var(--success);margin-top:6px;"></div>
-    </div>
-  </section>
-
-</div>
-
-<!-- CONFIRMATION MODAL (NO alert/confirm) -->
-<div class="modal-overlay" id="clearModal">
-  <div class="modal">
-    <h3>Clear Roll Memory</h3>
-    <p class="subtext">
-      Choose whether to reset only your current workout session, or wipe all saved rolls, active punishments, completed sessions, and unlock the permanent Chastity Rule.
-    </p>
-    <div class="btn-row" style="justify-content:flex-end;">
-      <button class="btn secondary small" id="btnModalCancel">Cancel</button>
-      <button class="btn purple small" id="btnModalResetSession">Reset Session Only</button>
-      <button class="btn danger small" id="btnModalClearAll">Clear All &amp; Unlock Rule</button>
+    <div class="row" style="margin-top:14px;">
+      <button id="setupBack" class="btn secondary hidden" onclick="setupStep(-1)">Back</button>
+      <button id="setupNext" class="btn" onclick="setupStep(1)">Next</button>
     </div>
   </div>
 </div>
 
-<!-- TOAST -->
-<div class="toast" id="toastBox"></div>
+<!-- ==================== MAIN APP ==================== -->
+<div id="appView" class="wrap hidden">
+
+  <!-- TAB 1: WORKOUT -->
+  <div id="tabWorkout">
+    <!-- TOP STATUS: MEASUREMENT GOALS + SET COUNTS -->
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <h3>Goal Measurements</h3>
+        <span id="wGoalArchetype" class="badge">CUSTOM</span>
+      </div>
+      <div class="grid3" style="margin-top:8px;">
+        <div class="stat-box"><div class="stat-val" id="wGoalWaist">—</div><div class="stat-lbl">Goal Waist</div></div>
+        <div class="stat-box"><div class="stat-val" id="wGoalHip">—</div><div class="stat-lbl">Goal Hips / Butt</div></div>
+        <div class="stat-box"><div class="stat-val pink" id="wGoalWHR">—</div><div class="stat-lbl">Goal Ratio (WHR)</div></div>
+      </div>
+      <div class="grid3" style="margin-top:8px;">
+        <div class="stat-box"><div class="stat-val" id="wSetsTarget">—</div><div class="stat-lbl">Target Sets</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--ok);" id="wSetsDone">0</div><div class="stat-lbl">Completed</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger);" id="wSetsFailed">0</div><div class="stat-lbl">Failed</div></div>
+      </div>
+      <p class="muted" style="margin-top:8px;margin-bottom:0;" id="wScheduleNote">—</p>
+    </div>
+
+    <!-- RULE 0: MANDATORY WARM-UP (ONLY THING SHOWN BELOW STATUS UNTIL ALL 5 CHECKED) -->
+    <div class="card" id="wWarmupCard">
+      <div class="row" style="justify-content:space-between;">
+        <h3>Rule 0 — Mandatory Warm-Up</h3>
+        <span id="wWarmupBadge" class="badge warn">0 / 5</span>
+      </div>
+      <div id="wWarmupList" style="margin-top:8px;"></div>
+      <div class="note" style="margin-top:8px;">Check off all 5 warm-up moves to unlock your workout.</div>
+    </div>
+
+    <!-- MAIN WORKOUT CARD (HIDDEN UNTIL ALL 5 WARM-UPS ARE CHECKED) -->
+    <div class="card hidden" id="wMainWorkoutCard">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <h2 id="wGreeting">Ready for training</h2>
+          <p id="wTierLine" class="muted">Tier 1 • Novice</p>
+        </div>
+        <span id="wChastityBadge" class="badge">LOCKED</span>
+      </div>
+      <div id="wMissedBanner" class="note hidden" style="border-color:rgba(255,79,109,0.55);background:rgba(255,79,109,0.12);color:#ffb3c1;"></div>
+      <div id="wMeasureBanner" class="note hidden" style="border-color:rgba(255,189,74,0.55);background:rgba(255,189,74,0.12);color:#ffe0a3;"></div>
+
+      <!-- STEP A: ROLL FOR SETS (DIE V) -->
+      <div id="wRollSetsBox" class="dice-box">
+        <div style="font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:4px;">Step 1: Roll for Sets (Die V)</div>
+        <div class="muted" style="margin-bottom:10px;">Warm-up complete! Roll Die V to set how many sets you owe today.</div>
+        <button class="btn" onclick="rollSetsDieV()">🎲 Roll for Sets (Die V)</button>
+      </div>
+
+      <!-- STEP B: ROLL EXERCISE / TIMER / COMPLETE / GIVE UP -->
+      <div id="wActiveWorkoutBox" class="hidden">
+        <div class="dice-box">
+          <div id="wExerciseName" style="font-size:1.15rem;font-weight:800;color:#fff;margin-bottom:4px;">Roll the Roulette</div>
+          <div id="wExerciseMeta" class="muted">Tap below to draw your next set.</div>
+          <div class="timer-display" id="wTimer">00:45</div>
+        </div>
+        <div id="wRolledChecklist" style="margin:8px 0;"></div>
+        <div class="grid2">
+          <button class="btn" onclick="rollWorkout()">Roll Set</button>
+          <button class="btn secondary" id="wTimerBtn" onclick="toggleTimer()">Start Timer</button>
+        </div>
+        <div class="grid2" style="margin-top:8px;">
+          <button class="btn ok sm" onclick="completeSet()">Mark Set Done</button>
+          <button class="btn danger sm" onclick="giveUpPunishment()">Give Up (Roll Die X)</button>
+        </div>
+      </div>
+
+      <!-- STEP C: SESSION COMPLETE (ALL TARGET SETS DONE) -->
+      <div id="wSessionCompleteBox" class="dice-box hidden" style="border-color:var(--ok);background:rgba(56,229,157,0.08);">
+        <div style="font-size:1.15rem;font-weight:800;color:var(--ok);margin-bottom:4px;">🎉 Session Complete!</div>
+        <div id="wSessionCompleteText" class="muted" style="margin-bottom:10px;">All target sets finished! Roll your Die Y reward or finish and reset for next time.</div>
+        <div id="wRewardResult" class="note hidden" style="margin-bottom:10px;border-color:var(--pink);background:rgba(255,79,163,0.14);color:#fff;"></div>
+        <div class="grid2">
+          <button class="btn" onclick="rollRewardDieY()">🎲 Roll Reward (Die Y)</button>
+          <button class="btn ok" onclick="resetSession()">Start New Session</button>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:8px;">
+        <button class="btn secondary sm" onclick="sendMailReport()">Email Report (mailto:)</button>
+        <button class="btn secondary sm" onclick="downloadICS()">1-Tap .ics Alarm</button>
+      </div>
+      <div class="grid2" style="margin-top:8px;">
+        <button class="btn secondary sm" onclick="playChimeAndVibe()">Test Chime</button>
+        <button class="btn secondary sm" id="wWakeBtn" onclick="toggleWakeLock()">Screen Wake Lock: OFF</button>
+      </div>
+      <div class="grid2" style="margin-top:8px;">
+        <button class="btn secondary sm" onclick="downloadBackupJSON()">Download .json Backup</button>
+        <button class="btn secondary sm" onclick="resetSession()">Reset Warm-Up / Session</button>
+      </div>
+      <div class="note" id="wAudioStatus">Audio Engine: Stand by (Last Die Z: <span id="wDieZ">—</span>)</div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PUNISHMENTS -->
+  <div id="tabPunishments" class="hidden">
+    <!-- ACTIVE PUNISHMENTS QUEUE & SEPARATE PER-TYPE TIMERS -->
+    <div class="card" id="wPunishCard" style="border-color:rgba(255,79,109,0.5);">
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="color:#ff8fa3;">Active Punishments &amp; Timers</h3>
+        <span id="wPunishBadge" class="badge danger">0 Active</span>
+      </div>
+
+      <!-- Dedicated Owed Plaps Counter -->
+      <div class="punish-card" style="margin-top:8px;border-color:rgba(255,79,163,0.45);">
+        <div class="punish-header" style="margin-bottom:4px;">
+          <strong>Owed Plaps</strong>
+          <span class="punish-timer" style="color:#ff8fa3;" id="sumPlaps">0</span>
+        </div>
+        <div class="row" style="justify-content:space-between;">
+          <span class="muted">Stacks automatically</span>
+          <button type="button" class="btn ok sm" style="width:auto;" onclick="clearPlaps()">✓ Done</button>
+        </div>
+      </div>
+
+      <!-- Dedicated Butt Plug Timer -->
+      <div class="punish-card" id="ptCard-plug">
+        <div class="punish-header" style="margin-bottom:4px;">
+          <strong>Butt Plug Timer</strong>
+          <span class="punish-timer" id="ptDisp-plug">00:00:00</span>
+        </div>
+        <div class="row" style="justify-content:space-between;gap:6px;">
+          <button type="button" class="btn secondary sm" id="ptBtn-plug" onclick="toggleTypeTimer('plug')">▶ Start</button>
+          <button type="button" class="btn ok sm" onclick="clearTypeTimer('plug')">✓ Done</button>
+        </div>
+      </div>
+
+      <!-- Dedicated Sissy Clothes Timer -->
+      <div class="punish-card" id="ptCard-clothes">
+        <div class="punish-header" style="margin-bottom:4px;">
+          <strong>Sissy Clothes Timer</strong>
+          <span class="punish-timer" id="ptDisp-clothes">00:00:00</span>
+        </div>
+        <div class="row" style="justify-content:space-between;gap:6px;">
+          <button type="button" class="btn secondary sm" id="ptBtn-clothes" onclick="toggleTypeTimer('clothes')">▶ Start</button>
+          <button type="button" class="btn ok sm" onclick="clearTypeTimer('clothes')">✓ Done</button>
+        </div>
+      </div>
+
+      <!-- Dedicated Chastity Timer -->
+      <div class="punish-card" id="ptCard-chastity">
+        <div class="punish-header" style="margin-bottom:4px;">
+          <strong>Chastity Timer</strong>
+          <span class="punish-timer" id="ptDisp-chastity">00:00:00</span>
+        </div>
+        <div class="row" style="justify-content:space-between;gap:6px;">
+          <button type="button" class="btn secondary sm" id="ptBtn-chastity" onclick="toggleTypeTimer('chastity')">▶ Start</button>
+          <button type="button" class="btn ok sm" onclick="clearTypeTimer('chastity')">✓ Done</button>
+        </div>
+      </div>
+
+      <!-- Roll History Log (shows what was stacked & sleep gear notes) -->
+      <div id="wPunishList" style="margin-top:10px;"></div>
+      <div class="grid2" style="margin-top:8px;">
+        <button class="btn secondary sm" onclick="clearCompletedPunishments()">Clear Log</button>
+        <button class="btn danger sm" onclick="manualRollDieX()">Manual Roll Die X</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: BODY (STRICTLY READ-ONLY — ALL MEASUREMENTS + NEXT TIER HIGHLIGHT) -->
+  <div id="tabBody" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <h2>Body &amp; Measurements</h2>
+        <span id="bArchetypeBadge" class="badge">CUSTOM</span>
+      </div>
+      <div id="bMeasureBanner" class="note hidden" style="border-color:rgba(255,189,74,0.55);background:rgba(255,189,74,0.12);color:#ffe0a3;"></div>
+      <div class="grid3" style="margin-top:8px;">
+        <div class="stat-box"><div class="stat-val" id="bHeight">—</div><div class="stat-lbl">Height</div></div>
+        <div class="stat-box"><div class="stat-val" id="bWeight">—</div><div class="stat-lbl">Weight</div></div>
+        <div class="stat-box"><div class="stat-val pink" id="bWHR">—</div><div class="stat-lbl">WHR Ratio</div></div>
+      </div>
+      <div class="grid2" style="margin-top:8px;">
+        <div class="stat-box"><div class="stat-val" id="bWaistCur">—</div><div class="stat-lbl">Waist</div></div>
+        <div class="stat-box"><div class="stat-val" id="bHipCur">—</div><div class="stat-lbl">Hips / Butt</div></div>
+      </div>
+      <p class="muted" style="margin-top:8px;margin-bottom:0;" id="bMeasureNote">—</p>
+    </div>
+
+    <div class="card" style="border-color:rgba(255,79,163,0.65);box-shadow:0 0 0 1px rgba(255,79,163,0.22) inset, 0 10px 28px rgba(0,0,0,0.35);">
+      <div class="row" style="justify-content:space-between;">
+        <h3 class="pink">Next Tier Unlock Targets</h3>
+        <span id="bNextTierBadge" class="badge warn">TIER 2</span>
+      </div>
+      <div id="bNextTierCard" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <h3>US Bra Size Estimate</h3>
+      <div class="grid2" style="margin-top:6px;">
+        <div class="stat-box"><div class="stat-val pink" id="bBraNow">—</div><div class="stat-lbl">Current</div></div>
+        <div class="stat-box"><div class="stat-val" id="bBraGoal">—</div><div class="stat-lbl">Goal Target</div></div>
+      </div>
+      <p class="muted" style="margin-top:8px;margin-bottom:0;" id="bBustDetail">—</p>
+    </div>
+
+    <div class="card">
+      <h3>All Measurement Progress</h3>
+      <div id="bBars"></div>
+    </div>
+
+    <div class="card">
+      <h3>Tier Gate Progress (10% / 30% / 60% / 95%)</h3>
+      <div id="bGates"></div>
+    </div>
+
+    <div class="card">
+      <h3>Active HRT Regimen (Read-Only)</h3>
+      <div id="bHRT" class="muted"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: ADMIN (MISTRESS ONLY) -->
+  <div id="tabAdmin" class="hidden">
+    <div id="adminLockCard" class="card">
+      <h2>Mistress Admin Lock</h2>
+      <p>Enter your password to unlock metrics, HRT, frequencies, archetype presets, and tier approvals.</p>
+      <label>Password</label>
+      <input id="aLoginPass" type="password" placeholder="Mistress password" />
+      <button class="btn" style="margin-top:10px;" onclick="unlockAdmin()">Unlock Admin</button>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h2>Mistress Controls</h2>
+          <button class="btn secondary sm" style="width:auto;" onclick="lockAdmin()">Lock</button>
+        </div>
+        <label>Goal Archetype Preset (scales with height)</label>
+        <div class="preset-grid" id="aPresetGrid"></div>
+        <div id="aBimboDiffWrap" class="hidden">
+          <label>Bimbo Bust − Under Bust Goal: <strong id="aBimboDiffLbl" class="pink">+9"</strong></label>
+          <input id="aBimboDiff" type="range" min="6" max="25" step="0.5" value="9" />
+        </div>
+        <div class="grid2">
+          <div><label>Height (ft)</label>
+            <select id="aHtFt"><option value="4">4 ft</option><option value="5">5 ft</option><option value="6">6 ft</option></select>
+          </div>
+          <div><label>Height (in)</label>
+            <select id="aHtIn">
+              <option value="0">0 in</option><option value="1">1 in</option><option value="2">2 in</option>
+              <option value="3">3 in</option><option value="4">4 in</option><option value="5">5 in</option>
+              <option value="6">6 in</option><option value="7">7 in</option><option value="8">8 in</option>
+              <option value="9">9 in</option><option value="10">10 in</option><option value="11">11 in</option>
+            </select>
+          </div>
+        </div>
+        <div class="note" id="aHtNote">Height Modifier: 1.00×</div>
+      </div>
+
+      <div class="card">
+        <h3>Current Measurements (Mistress Only)</h3>
+        <div class="grid2">
+          <div><label>Weight (lbs)</label><input id="aWCur" type="number" step="0.1" /></div>
+          <div><label>Waist (in)</label><input id="aWaistCur" type="number" step="0.25" /></div>
+          <div><label>Hips / Butt (in)</label><input id="aHipCur" type="number" step="0.25" /></div>
+          <div><label>Under Bust (in)</label><input id="aUBCur" type="number" step="0.25" /></div>
+        </div>
+        <label>Current Bust (in)</label>
+        <input id="aBustCur" type="number" step="0.25" />
+        <div class="note" id="aBraSummary">Current US Bra Size: —</div>
+
+        <h3 style="margin-top:12px;">Goal Targets</h3>
+        <div class="grid2">
+          <div><label>Goal Weight (lbs)</label><input id="aWGoal" type="number" step="0.5" /></div>
+          <div><label>Goal Waist (in)</label><input id="aWaistGoal" type="number" step="0.25" /></div>
+          <div><label>Goal Hips / Butt (in)</label><input id="aHipGoal" type="number" step="0.25" /></div>
+          <div><label>Goal Under Bust (in)</label><input id="aUBGoal" type="number" step="0.25" /></div>
+        </div>
+        <label>Goal Bust − Under Bust (in)</label>
+        <input id="aBustDiffGoal" type="number" step="0.5" />
+      </div>
+
+      <div class="card">
+        <h3>Rules, Schedule &amp; Reporting</h3>
+        <label>Workout Frequency (days / week)</label>
+        <select id="aFreq">
+          <option value="1">1 day / week</option>
+          <option value="2">2 days / week</option>
+          <option value="3">3 days / week</option>
+          <option value="4">4 days / week</option>
+          <option value="5">5 days / week</option>
+          <option value="6">6 days / week</option>
+          <option value="7">7 days / week (daily)</option>
+        </select>
+        <label>Body Measurement Frequency</label>
+        <select id="aMeasureFreq">
+          <option value="7">Weekly (every 7 days)</option>
+          <option value="14">Biweekly (every 14 days)</option>
+          <option value="30">Monthly (every 30 days)</option>
+          <option value="90">Quarterly (every 90 days)</option>
+        </select>
+        <label>Mistress Contact Email (mailto:)</label>
+        <input id="aEmail" type="email" placeholder="mistress@example.com" />
+        <label>Permanent Chastity</label>
+        <select id="aChastity">
+          <option value="on">Enforced — Always Locked</option>
+          <option value="off">Optional / Mistress Discretion</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h3>HRT Dosage &amp; Routes (Mistress Only)</h3>
+        <label>Estrogen</label>
+        <div class="grid3">
+          <input id="aEDose" type="number" step="0.01" />
+          <select id="aEUnit"><option value="mg">mg</option><option value="mL">mL</option><option value="mcg">mcg</option><option value="pump">pump</option></select>
+          <select id="aERoute">
+            <option value="Injection IM">Injection IM</option>
+            <option value="Injection SubQ">Injection SubQ</option>
+            <option value="Oral">Oral</option>
+            <option value="Sublingual">Sublingual</option>
+            <option value="Patch">Patch</option>
+            <option value="Gel">Gel</option>
+          </select>
+        </div>
+        <label>Estrogen Schedule</label>
+        <input id="aESched" type="text" />
+
+        <label style="margin-top:10px;">Progesterone</label>
+        <div class="grid3">
+          <input id="aPDose" type="number" step="0.01" />
+          <select id="aPUnit"><option value="mg">mg</option><option value="mL">mL</option><option value="mcg">mcg</option></select>
+          <select id="aPRoute">
+            <option value="Oral">Oral</option>
+            <option value="Rectal">Rectal</option>
+            <option value="Injection IM">Injection IM</option>
+            <option value="Injection SubQ">Injection SubQ</option>
+          </select>
+        </div>
+        <label>Progesterone Schedule</label>
+        <input id="aPSched" type="text" />
+
+        <button class="btn" style="margin-top:12px;" onclick="saveAdmin()">Save Changes &amp; Stamp Date</button>
+      </div>
+
+      <div class="card">
+        <h3>JSON Backup &amp; Restore</h3>
+        <p class="muted">A full JSON snapshot is embedded directly inside every <code>mailto:</code> report (after workouts &amp; stats updates). You can also download or restore a backup file here.</p>
+        <div class="grid2" style="margin-top:8px;">
+          <button class="btn secondary sm" onclick="downloadBackupJSON()">Download Backup (.json)</button>
+          <button class="btn secondary sm" onclick="document.getElementById('aImportFile').click()">Restore from .json</button>
+        </div>
+        <input id="aImportFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
+      </div>
+
+      <div class="card">
+        <h3>Dual-Lock Tier Gate Approval</h3>
+        <div id="aGates"></div>
+        <button class="btn danger sm" style="margin-top:12px;" onclick="factoryReset()">Factory Reset App</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div id="bottomNav" class="nav hidden">
+  <button class="active" data-tab="Workout" onclick="switchTab('Workout')">Workout</button>
+  <button data-tab="Punishments" onclick="switchTab('Punishments')">Punishments</button>
+  <button data-tab="Body" onclick="switchTab('Body')">Body</button>
+  <button data-tab="Admin" onclick="switchTab('Admin')">Admin</button>
+</div>
 
 <script>
-(function() {
-  'use strict';
+const STORAGE_KEY = 'swr_v29_state';
+const GATES = [
+  { tier: 2, pct: 0.10, label: 'Tier 1 → Tier 2' },
+  { tier: 3, pct: 0.30, label: 'Tier 2 → Tier 3' },
+  { tier: 4, pct: 0.60, label: 'Tier 3 → Tier 4' },
+  { tier: 5, pct: 0.95, label: 'Tier 4 Mastery' }
+];
+const PRESETS = {
+  athletic: { name: 'Athletic / Toned', desc: 'Waist 28" • Hips 47" • +3.5" bust', waist: 28, hip: 47, bustDiff: 3.5 },
+  balanced: { name: 'Balanced / Femme', desc: 'Waist 31" • Hips 50" • +4.5" bust', waist: 31, hip: 50, bustDiff: 4.5 },
+  bimbo:    { name: 'Bimbo / Curvy',    desc: 'Waist 35" • Hips 56" • +6" to +25" bust', waist: 35, hip: 56, bustDiff: 9.0 },
+  custom:   { name: 'Custom',           desc: 'Manual Mistress targets', waist: null, hip: null, bustDiff: null }
+};
+const WARMUP_ITEMS = [
+  {
+    id: 'cat_cow',
+    text: '10 Cat-Cow Stretches (slowly arch and round your back)',
+    sec: 45,
+    how: 'Start on all fours with wrists under shoulders and knees under hips. Inhale as you drop your belly, lift your tailbone, and look slightly up (Cow). Exhale as you tuck your tailbone, press the floor away, and round your spine toward the ceiling (Cat).'
+  },
+  {
+    id: 'hip_circles',
+    text: '10 Hip Circles (each direction)',
+    sec: 30,
+    how: 'Stand with feet slightly wider than hips and hands on your waist. Push your hips smoothly out to the side, forward, to the other side, and back in a big controlled circle. Do 10 clockwise, then 10 counter-clockwise.'
+  },
+  {
+    id: 'leg_swings',
+    text: '10 Leg Swings (front-to-back, each leg)',
+    sec: 30,
+    how: 'Hold a wall, chair, or doorframe for balance. Swing one straight leg gently forward and back like a pendulum, letting your hip flexors and hamstrings open dynamically without kicking aggressively.'
+  },
+  {
+    id: 'glute_bridge',
+    text: '10 Glute Bridge Holds (2s squeeze at top)',
+    sec: 45,
+    how: 'Lie on your back with knees bent and feet flat hip-width apart. Drive through your heels to lift your hips until knees, hips, and shoulders form a straight line. Squeeze your glutes hard for 2 full seconds, then lower with control.'
+  },
+  {
+    id: 'plank_20s',
+    text: '20-Second Plank',
+    sec: 20,
+    how: 'Rest on your forearms with elbows directly under your shoulders and legs extended back. Squeeze your abs, glutes, and quads to hold a flat, straight line from head to heels without sagging.'
+  }
+];
 
-  const STORAGE_KEY = 'sissy_workout_roulette_v6';
-  let memoryFallback = null;
-  let toastTimeout = null;
+const EXERCISE_GUIDES = {
+  'squat': 'Feet shoulder-width apart, chest tall. Sit hips back and down until thighs are at least parallel, then drive up through your heels.',
+  'hip bridge': 'Lie on your back with knees bent and feet flat. Drive through heels, lift hips to a straight line, and squeeze glutes hard at the top.',
+  'glute bridge': 'Lie on your back with knees bent and feet flat. Drive through heels, lift hips to a straight line, and squeeze glutes hard at the top.',
+  'hip thrust': 'Rest upper back on a bench/couch or floor with weight across hips. Drive hips to full lockout and hold peak glute squeeze.',
+  'pushup': 'Hands slightly wider than shoulders, body in a straight line (knees optional). Lower chest with control and press back up.',
+  'reverse lunge': 'Step one leg straight back, drop back knee softly toward the floor (90/90 angles), and drive up through your front heel.',
+  'curtsy lunge': 'Step back and diagonally behind your front leg, lowering hips with control to fire up the outer glutes. Alternate sides.',
+  'lunge': 'Step forward or back, drop back knee softly toward the floor while keeping torso tall, and push back to standing.',
+  'bicycle crunch': 'Lie on your back with hands lightly behind head. Alternate bringing one elbow toward the opposite knee in a smooth, controlled twist.',
+  'plank': 'Rest on forearms with elbows under shoulders. Brace abs, glutes, and quads to hold a flat line from head to heels.',
+  'high knees': 'Jog in place briskly, driving knees up to hip height on the balls of your feet to elevate your heart rate.',
+  'situp': 'Lie with knees bent and feet flat. Curl up using your abs without pulling on your neck, then lower smoothly.',
+  'leg raise': 'Lie flat pressing lower back into the floor. Lift straight legs to 90° and lower slowly without letting feet slam down.',
+  'side leg raise': 'Lie on your side with legs stacked. Lift your top leg straight up without rolling your hips back, then lower with control.',
+  'donkey kick': 'On all fours, keep knee bent at 90° and drive your heel toward the ceiling, squeezing the glute without arching your lower back.',
+  'fire hydrant': 'On all fours, keep hips square and lift your bent knee out to the side like a dog at a hydrant. Squeeze at the top.',
+  'frog pump': 'Lie on your back with soles of your feet pressed together (butterfly). Drive hips up squeezing glutes hard at the top.',
+  'hip abduction': 'Stand holding a wall (or use a band) and sweep one straight leg out to the side while keeping toes pointing straight forward.',
+  'rep bump': 'Add the extra reps to every set while keeping the same weight and clean form to push progressive overload.',
+  'pause reps': 'Count "1-Mississippi, 2-Mississippi, 3-Mississippi" at the top of every bridge, thrust, kick, or abduction before lowering.',
+  'slow tempo': 'Take 3 full seconds on the lowering phase, then finish the end of the set with 5–8 short, controlled bottom-range pulses.'
+};
 
-  // =========================================================================
-  // 1. DATA & HOW-TO GUIDES
-  // =========================================================================
-  const WARMUP_ITEMS = [
-    {
-      id: 'cat_cow',
-      text: '10 Cat-Cow Stretches (slowly arch and round your back with your breath)',
-      how: 'Start on all fours with wrists under shoulders and knees under hips. Inhale as you drop your belly, lift your tailbone, and look slightly up (Cow). Exhale as you tuck your tailbone, press the floor away, and round your spine toward the ceiling (Cat).',
-      cue: 'Move slowly with your breath; feel every vertebra articulate.'
-    },
-    {
-      id: 'hip_circles',
-      text: '10 Hip Circles (each direction)',
-      how: 'Stand with feet slightly wider than hips and hands on your waist. Push your hips smoothly out to the side, forward, to the other side, and back in a big controlled circle. Do 10 clockwise, then 10 counter-clockwise.',
-      cue: 'Keep your chest relatively still so the motion comes from your hip joints.'
-    },
-    {
-      id: 'leg_swings',
-      text: '10 Leg Swings (front-to-back, each leg)',
-      how: 'Hold a wall, chair, or doorframe for balance. Swing one straight leg gently forward and back like a pendulum, letting your hip flexors and hamstrings open dynamically without kicking aggressively.',
-      cue: 'Keep your torso tall and avoid arching your lower back.'
-    },
-    {
-      id: 'glute_bridge',
-      text: '10 Glute Bridge Holds (2-second squeeze at top)',
-      how: 'Lie on your back with knees bent and feet flat hip-width apart. Drive through your heels to lift your hips until knees, hips, and shoulders form a straight line. Squeeze your glutes hard for 2 full seconds, then lower with control.',
-      cue: 'Tuck your pelvis slightly at the top so you feel your glutes, not your lower back.'
-    },
-    {
-      id: 'plank_20s',
-      text: '20-Second Plank',
-      timerSeconds: 20,
-      how: 'Rest on your forearms with elbows directly under your shoulders and legs extended back. Squeeze your abs, glutes, and quads to hold a flat, straight line from head to heels.',
-      cue: 'Do not let your hips sag or pike up; keep breathing steadily.'
+function getExerciseGuide(text) {
+  const lower = text.toLowerCase();
+  for (const [key, guide] of Object.entries(EXERCISE_GUIDES)) {
+    if (lower.includes(key)) return guide;
+  }
+  return 'Perform with slow, controlled form, keeping core braced and squeezing the target muscle at peak contraction.';
+}
+
+const TIER_EXERCISES = {
+  1: [
+    ['10 Squats, 10 Hip Bridges, 10 Pushups', 60],
+    ['10 Lunges (each leg), 20 Bicycle Crunches, 30s Plank', 30],
+    ['30 High Knees, 12 Squats, 12 Situps', 60],
+    ['10 Leg Raises, 10 Pushups, 45s Plank', 45],
+    ['15 Side Leg Raises (each), 20 Donkey Kicks (each), 15 Situps', 60],
+    ['30 High Knees, 15 Hip Bridges, 45s Plank', 45]
+  ],
+  2: [
+    ['12 Squats, 15 Hip Bridges (squeeze at top), 10 Pushups', 60],
+    ['10 Reverse Lunges (each), 12 Curtsy Lunges (each), 30s Plank', 30],
+    ['15 Fire Hydrants (each), 15 Donkey Kicks (each), 45s Plank', 45],
+    ['20 Side Leg Raises (each), 15 Frog Pumps, 15 Bicycle Crunches', 60],
+    ['15 Glute Bridges (single-leg or standard), 15 Standing Hip Abductions (each), 45s Plank', 45]
+  ],
+  3: [
+    ['10–12 Weighted Squats, 10–12 Weighted Hip Thrusts/Bridges, 10 Pushups', 60],
+    ['8–10 Weighted Reverse Lunges (each), 10–12 Weighted Curtsy Lunges (each), 45s Plank', 45],
+    ['12–15 Banded/Weighted Donkey Kicks (each), 12–15 Banded Fire Hydrants (each), 1 min Plank', 60],
+    ['15 Banded Side Leg Raises (each), 15–20 Banded Hip Abductions (each), 20 Bicycle Crunches', 60],
+    ['12–15 Heavy Glute Bridges (or Single-Leg), 12–15 Banded Frog Pumps, 1 min Plank', 60]
+  ],
+  4: [
+    ['Rep Bump: +2 to +3 reps weighted (or +5 reps banded/bodyweight)', 60],
+    ['Pause Reps: Hold peak squeeze for 3 full seconds on every rep', 60],
+    ['Slow Tempo + Pulses: 3s lower on squats/lunges, then 5–8 pulses', 60]
+  ]
+};
+
+let state = null;
+let curSetupStep = 0;
+let adminUnlocked = false;
+let timerId = null;
+let timerSec = 45;
+let setupPreset = 'bimbo';
+let lastDieZ = '—';
+
+/* ---------- Safe Storage & Hashing ---------- */
+function safeGet() { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } }
+function safeSet(v) { try { localStorage.setItem(STORAGE_KEY, v); } catch {} }
+function safeDel() { try { localStorage.removeItem(STORAGE_KEY); } catch {} }
+
+async function sha256Hex(str) {
+  try {
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-  ];
+  } catch {}
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return 'fb-' + (h >>> 0).toString(16);
+}
 
-  const FLEX_ITEMS = [
-    {
-      id: 'butterfly',
-      text: 'Butterfly Stretch (60s)',
-      timerSeconds: 60,
-      how: 'Sit tall on the floor, press the soles of your feet together, and let your knees drop outward. Hold your ankles and gently use your elbows to press your knees closer to the floor while keeping your spine long.',
-      cue: 'Breathe deeply into your inner thighs; exhale to let your knees relax lower.'
-    },
-    {
-      id: 'frog',
-      text: 'Frog Stretch (60s)',
-      timerSeconds: 60,
-      how: 'Start on hands and knees on a soft mat. Slide your knees wide apart, keeping your ankles directly behind your knees and feet turned outward. Lower onto your forearms and gently shift your hips slightly back.',
-      cue: 'Keep the intensity around a steady 6/10 — never bounce or force pain.'
-    },
-    {
-      id: 'low_lunge',
-      text: 'Deep Kneeling Hip Flexor / Low Lunge (45s per side)',
-      timerSeconds: 45,
-      how: 'Step one foot forward into a lunge and rest your back knee on a mat or folded towel. Tuck your tailbone slightly under, keep your chest lifted, and sink your hips forward and down until the front of your back hip opens.',
-      cue: 'Switch sides after 45 seconds. Great for arching and pelvic mobility.'
-    },
-    {
-      id: 'pigeon',
-      text: 'Pigeon Pose (60s per side)',
-      timerSeconds: 60,
-      how: 'From all fours, slide one knee forward behind your same-side wrist and extend the opposite leg straight back. Square your hips toward the floor and gently fold forward over your front shin onto your forearms or hands.',
-      cue: 'If your hip hovers off the floor, place a pillow or folded towel underneath it.'
-    },
-    {
-      id: 'happy_baby',
-      text: 'Happy Baby Pose (60s)',
-      timerSeconds: 60,
-      how: 'Lie on your back, pull your knees wide toward your armpits, and grab the outsides of your feet (or ankles/calves). Gently pull your feet downward while keeping your entire lower back flat against the floor.',
-      cue: 'Gently rock side to side if it feels good on your lower back and hips.'
-    },
-    {
-      id: 'straddle',
-      text: 'Seated Wide-Leg Forward Fold / Straddle (60s)',
-      timerSeconds: 60,
-      how: 'Sit with your legs extended as wide apart as comfortable and toes pointed straight up. Keep your back flat, hinge from your hips, and slowly walk your hands forward until you feel a deep hamstring and inner-thigh pull.',
-      cue: 'Avoid rounding your neck; reach your chest forward with every exhale.'
-    },
-    {
-      id: 'cobra',
-      text: 'Cobra / Seal Pose (45s)',
-      timerSeconds: 45,
-      how: 'Lie facedown with hands planted beneath your shoulders. Press gently through your palms to lift your chest while keeping your hips and thighs heavy on the floor. Drop your shoulders down away from your ears and look slightly upward.',
-      cue: 'Bend your elbows slightly if your lower back feels compressed.'
-    }
-  ];
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 2400);
+}
 
-  const TIER_W = {
-    1: {
-      1: { label: '10 Squats, 10 Hip Bridges, 10 Pushups', how: 'Squats: feet shoulder-width, sit hips back and down, drive up through heels. Hip Bridges: lie on back, drive through heels, squeeze glutes at top. Pushups: hands under shoulders, body in a straight line (knees optional).' },
-      2: { label: '10 Lunges (each leg), 20 Bicycle Crunches, 30s Plank', how: 'Lunges: step forward or back, drop back knee softly toward floor. Bicycle Crunches: alternate elbow to opposite knee smoothly. Plank: brace core flat on forearms for 30s.' },
-      3: { label: '30 High Knees, 12 Squats, 12 Situps', how: 'High Knees: drive knees quickly up to hip height on the balls of your feet. Squats: keep chest proud and knees tracking over toes. Situps: curl up using your abs without pulling on your neck.' },
-      4: { label: '10 Leg Raises, 10 Pushups, 45s Plank', how: 'Leg Raises: lie flat, press lower back down, lift straight legs to 90° and lower slowly. Pushups: lower chest with control. Plank: hold strong core for 45s.' },
-      5: { label: '15 Side Leg Raises (each), 20 Donkey Kicks (each), 15 Situps', how: 'Side Leg Raises: lie on side, lift top leg straight up without rolling hips back. Donkey Kicks: on all fours, press one bent heel toward ceiling squeezing glute. Situps: steady core curl.' },
-      6: { label: '30 High Knees, 15 Hip Bridges, 45s Plank', how: 'High Knees: brisk pace to elevate heart rate. Hip Bridges: hold peak glute squeeze 1s per rep. Plank: brace glutes and abs for 45s.' }
-    },
-    2: {
-      1: { label: '12 Squats, 15 Hip Bridges (squeeze at top), 10 Pushups', how: 'Squats: full depth with chest tall. Hip Bridges: pause 1–2s at peak squeeze every rep. Pushups: crisp, controlled tempo.' },
-      2: { label: '10 Reverse Lunges (each), 12 Curtsy Lunges (each), 30s Plank', how: 'Reverse Lunges: step straight back into a 90/90 lunge. Curtsy Lunges: step back and diagonally behind your front leg to light up the outer glutes. Plank: 30s solid hold.' },
-      3: { label: '10 Bulgarian Split Squats (each), 15 Romanian Deadlifts (bodyweight/light), 15 Situps', how: 'Bulgarian Split Squats: rest back toes on a chair/couch, lower straight down on front leg. RDLs: slight knee bend, hinge hips straight back keeping spine flat. Situps: controlled reps.' },
-      4: { label: '15 Fire Hydrants (each), 15 Donkey Kicks (each), 45s Plank', how: 'Fire Hydrants: on all fours, lift bent knee out to the side keeping hips square. Donkey Kicks: drive heel up without arching lower back. Plank: 45s.' },
-      5: { label: '20 Side Leg Raises (each), 15 Frog Pumps, 15 Bicycle Crunches', how: 'Side Leg Raises: slow eccentric lowering. Frog Pumps: lie on back with soles of feet together (butterfly), drive hips up squeezing glutes. Bicycle Crunches: slow twist.' },
-      6: { label: '15 Glute Bridges (single-leg or standard), 15 Standing Hip Abductions (each), 45s Plank', how: 'Glute Bridges: elevate one leg for extra tension if ready. Standing Hip Abductions: hold wall, sweep straight leg out to side keeping toes forward. Plank: 45s.' }
-    },
-    3: {
-      1: { label: '10–12 Weighted Squats, 10–12 Weighted Hip Thrusts/Bridges, 10 Pushups', how: 'Hold dumbbells, kettlebell, or loaded backpack. Squats: control the descent for 2s. Hip Thrusts: rest weight across hips, drive to full lockout. Pushups: slow and clean.' },
-      2: { label: '8–10 Weighted Reverse Lunges (each), 10–12 Weighted Curtsy Lunges (each), 45s Plank', how: 'Keep torso slightly hinged forward on lunges for maximum glute stretch. Hold weights at sides or goblet position. Plank: 45s braced core.' },
-      3: { label: '8–10 Weighted Bulgarian Split Squats (each), 10–12 Weighted RDLs, 15 Situps', how: 'BSS: drive up through front heel. RDLs: slide weight close along thighs, push hips far back until deep hamstring stretch, squeeze glutes to stand. Situps: 15 clean reps.' },
-      4: { label: '12–15 Banded/Weighted Donkey Kicks (each), 12–15 Banded Fire Hydrants (each), 1 min Plank', how: 'Wear a heavy fabric band above knees (or hold dumbbell behind knee). Squeeze hard at peak height for 1 full second. Plank: 60s hold.' },
-      5: { label: '15 Banded Side Leg Raises (each), 15–20 Banded Hip Abductions (each), 20 Bicycle Crunches', how: 'Use steady band tension throughout the entire range of motion without snapping back. Bicycle Crunches: pause briefly on each elbow-to-knee touch.' },
-      6: { label: '12–15 Heavy Glute Bridges (or Single-Leg), 12–15 Banded Frog Pumps, 1 min Plank', how: 'Heavy Bridges: pause 2s at top on every rep. Banded Frog Pumps: keep knees pushed outward against band tension. Plank: 60s solid hold.' }
+/* ---------- 528 Hz Chime & Vibration ---------- */
+function playChimeAndVibe() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(528, ctx.currentTime);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.28, ctx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.85);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.9);
     }
+  } catch {}
+  try {
+    if (navigator.vibrate) navigator.vibrate([180, 90, 220]);
+  } catch {}
+}
+
+/* ---------- Date, Workout & Measurement Compliance ---------- */
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function daysBetween(aISO, bISO) {
+  const a = new Date(aISO + 'T00:00:00');
+  const b = new Date(bISO + 'T00:00:00');
+  return Math.round((b - a) / 86400000);
+}
+function maxGapForFreq(freq) {
+  const f = Math.max(1, Math.min(7, Number(freq) || 3));
+  if (f >= 7) return 1;
+  if (f === 6) return 2;
+  if (f >= 4) return 2;
+  if (f === 3) return 3;
+  if (f === 2) return 4;
+  return 7;
+}
+function checkCompliance(s) {
+  const freq = Number(s.workoutFreq) || 3;
+  const maxGap = maxGapForFreq(freq);
+  if (!s.lastWorkoutDate) return { missed: false, daysSince: 0, maxGap, freq };
+  const daysSince = daysBetween(s.lastWorkoutDate, todayISO());
+  return { missed: daysSince > maxGap, daysSince, maxGap, freq };
+}
+function checkMeasureDue(s) {
+  const freqDays = Number(s.measureFreqDays) || 14;
+  if (!s.lastMeasureDate) return { due: false, daysSince: 0, freqDays };
+  const daysSince = daysBetween(s.lastMeasureDate, todayISO());
+  return { due: daysSince >= freqDays, daysSince, freqDays };
+}
+
+/* ---------- Height, Under Bust Scaling & Bra Size Math ---------- */
+function heightInches(ft, inch) { return (Number(ft) * 12) + Number(inch); }
+function heightFactor(ft, inch) {
+  const raw = 1 + ((heightInches(ft, inch) - 66) * 0.015);
+  return Math.max(0.85, Math.min(1.20, raw));
+}
+function fmtHeight(ft, inch) { return `${ft}'${inch}"`; }
+function calcWHR(waist, hip) {
+  const w = Number(waist) || 0;
+  const h = Number(hip) || 0;
+  return h ? (w / h).toFixed(2) : '—';
+}
+
+function estimateGoalUB(ubStart, waistStart, waistGoal) {
+  const waistDrop = waistStart - waistGoal;
+  const scaled = ubStart - (waistDrop * 0.45);
+  return Math.max(26, Number(scaled.toFixed(2)));
+}
+
+const US_CUPS = ['AA','A','B','C','D','DD/E','DDD/F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+function calcUSbra(underBust, bust) {
+  const ub = Number(underBust) || 0;
+  const b = Number(bust) || 0;
+  if (!ub || !b) return '—';
+  const band = Math.round(ub / 2) * 2;
+  const diff = Math.round(b - ub);
+  const idx = Math.max(0, Math.min(US_CUPS.length - 1, diff));
+  return `${band}${US_CUPS[idx]} (+${(b - ub).toFixed(1)}")`;
+}
+
+function pctProgress(start, cur, goal) {
+  const span = goal - start;
+  if (Math.abs(span) < 0.001) return 1;
+  return Math.max(0, Math.min(1, (cur - start) / span));
+}
+
+function overallProgress(s) {
+  const wPct = pctProgress(s.start.waist, s.cur.waist, s.goal.waist);
+  const hPct = pctProgress(s.start.hip, s.cur.hip, s.goal.hip);
+  return (wPct + hPct) / 2;
+}
+
+/* ---------- Preset Rendering ---------- */
+function renderPresetGrid(containerId, activeKey, onPick) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  Object.entries(PRESETS).forEach(([key, p]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'preset-btn' + (activeKey === key ? ' active' : '');
+    b.innerHTML = `<strong>${p.name}</strong><small>${p.desc}</small>`;
+    b.onclick = () => onPick(key);
+    el.appendChild(b);
+  });
+}
+
+function applyPresetToInputs(prefix, key, ft, inch) {
+  const p = PRESETS[key];
+  const f = heightFactor(ft, inch);
+  const diffWrap = document.getElementById(prefix + 'BimboDiffWrap');
+  diffWrap.classList.toggle('hidden', key !== 'bimbo');
+  if (key !== 'custom') {
+    const wGoal = Number((p.waist * f).toFixed(2));
+    document.getElementById(prefix + 'WaistGoal').value = wGoal;
+    document.getElementById(prefix + 'HipGoal').value = (p.hip * f).toFixed(2);
+    const d = (key === 'bimbo') ? Number(document.getElementById(prefix + 'BimboDiff').value) : p.bustDiff;
+    document.getElementById(prefix + 'BustDiffGoal').value = d.toFixed(1);
+    const ubStart = Number(document.getElementById(prefix === 's' ? 'sUBStart' : 'aUBCur').value) || 44.25;
+    const wStart = Number(document.getElementById(prefix === 's' ? 'sWaistStart' : 'aWaistCur').value) || 38;
+    document.getElementById(prefix + 'UBGoal').value = estimateGoalUB(ubStart, wStart, wGoal);
+  }
+}
+
+/* ---------- Setup Wizard ---------- */
+function initSetupListeners() {
+  const updateSetupBra = () => {
+    const ft = document.getElementById('sHtFt').value;
+    const inch = document.getElementById('sHtIn').value;
+    document.getElementById('sHtNote').textContent =
+      `Height Modifier: ${heightFactor(ft, inch).toFixed(3)}× (calibrated at 5'6" = 1.00×)`;
+    const ub = Number(document.getElementById('sUBStart').value);
+    const b = Number(document.getElementById('sBustStart').value);
+    const ubGoal = Number(document.getElementById('sUBGoal').value) || ub;
+    const diff = Number(document.getElementById('sBustDiffGoal').value);
+    document.getElementById('sBraNow').textContent = calcUSbra(ub, b);
+    document.getElementById('sBraGoal').textContent = calcUSbra(ubGoal, ubGoal + diff);
   };
 
-  const TIER_4_MODS = {
-    1: { label: 'Rep Bump: +2 to +3 reps weighted (or +5 reps banded/bodyweight)', how: 'Add the extra reps to every set while keeping the same weight and clean form to push progressive overload.' },
-    2: { label: 'Rep Bump: +2 to +3 reps weighted (or +5 reps banded/bodyweight)', how: 'Add the extra reps to every set while keeping the same weight and clean form to push progressive overload.' },
-    3: { label: 'Pause Reps: Hold peak squeeze for 3 full seconds on every rep', how: 'Count "1-Mississippi, 2-Mississippi, 3-Mississippi" at the top of every bridge, thrust, kick, or abduction before lowering.' },
-    4: { label: 'Pause Reps: Hold peak squeeze for 3 full seconds on every rep', how: 'Count "1-Mississippi, 2-Mississippi, 3-Mississippi" at the top of every bridge, thrust, kick, or abduction before lowering.' },
-    5: { label: 'Slow Tempo + Pulses: 3s lower on squats/lunges/RDLs, then 5–8 pulses', how: 'Take 3 full seconds on the lowering phase, then finish the end of the set with 5–8 short, controlled bottom-range pulses.' },
-    6: { label: 'Slow Tempo + Pulses: 3s lower on squats/lunges/RDLs, then 5–8 pulses', how: 'Take 3 full seconds on the lowering phase, then finish the end of the set with 5–8 short, controlled bottom-range pulses.' }
-  };
-
-  const DIE_Y_DATA = {
-    1: { label: 'Cum Anyway!', how: 'Timed Win/Fail reward. Once you finish this reward and lock the Chastity Rule, both 1 and 4 are removed forever.' },
-    2: { label: 'Vibrator Challenge (vibrator only)', how: 'Finish using strictly a vibrator within your active tier time limit (10m / 5m / 2m / 1m).' },
-    3: { label: 'Cum in Panties', how: 'Finish inside your panties within your active tier time limit.' },
-    4: { label: 'Cum In Chastity', how: 'Stay locked in your cage and achieve release within the time limit. Removed/skipped once the permanent Chastity Rule is active.' },
-    5: { label: 'Cum from Anal only', how: 'Finish strictly via anal stimulation only within your active tier time limit.' },
-    6: { label: 'No Cumming! (Auto ×6 Punishment)', how: 'Automatic denial — roll Die X with an automatic ×6 multiplier (overrides Die V) and add it to Active Punishments.' }
-  };
-
-  const DIE_Z_DATA = {
-    1: { label: 'Butt plug for 3 sets', how: 'Insert your butt plug comfortably before starting your next set and keep it in for the next 3 sets.' },
-    2: { label: 'Blow a dildo 3 mins', how: 'Use the 3m (180s) timer preset and spend 3 minutes practicing orally before starting your next set.' },
-    3: { label: 'Chastity for 3 sets', how: 'Lock up for the next 3 sets.' },
-    4: { label: 'Strip 1 clothing piece', how: 'Remove one item of clothing before starting your next set.' },
-    5: { label: 'Ride a dildo 3 mins', how: 'Use the 3m (180s) timer preset and ride a dildo for 3 minutes before starting your next set.' },
-    6: { label: 'Sissy Hypno for 3 sets', how: 'Play your preferred hypno audio/video while performing your next 3 sets.' }
-  };
-
-  // =========================================================================
-  // 2. SAFE STORAGE
-  // =========================================================================
-  function defaultState() {
-    return {
-      completedSessions: 0,
-      lastSessionTimestamp: null,
-      chastityRuleUnlocked: false,
-      reward1Removed: false,
-      warmupChecks: [false, false, false, false, false],
-      warmupAdminOverride: false,
-      flexChecks: [false, false, false, false, false, false, false],
-      sessionTargetSets: null,
-      lastDieVRawRoll: null,
-      sessionCompletedSets: 0,
-      sessionActiveZ: [],
-      tier4ModifierRoll: null,
-      redemptionUnlocked: false,
-      punishments: [],
-      latest: { V: null, W: null, X: null, Y: null, Z: null },
-      history: []
-    };
-  }
-
-  let state = defaultState();
-
-  function safeLoad() {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) return Object.assign(defaultState(), JSON.parse(raw));
-    } catch (e) {
-      if (memoryFallback) return Object.assign(defaultState(), memoryFallback);
-    }
-    return defaultState();
-  }
-
-  function safeSave() {
-    const statusEl = document.getElementById('hdrSaveStatus');
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (statusEl) statusEl.textContent = 'Auto-saved';
-    } catch (e) {
-      memoryFallback = JSON.parse(JSON.stringify(state));
-      if (statusEl) statusEl.textContent = 'Session memory';
-    }
-  }
-
-  function showToast(msg) {
-    const box = document.getElementById('toastBox');
-    if (!box) return;
-    box.textContent = msg;
-    box.classList.add('show');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => box.classList.remove('show'), 2600);
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  // =========================================================================
-  // 3. TIER, REWARD & PUNISHMENT HELPERS
-  // =========================================================================
-  function getTier() {
-    if (state.completedSessions >= 72) return 4;
-    if (state.completedSessions >= 36) return 3;
-    if (state.completedSessions >= 12) return 2;
-    return 1;
-  }
-
-  function getTierLabel(tier) {
-    if (tier === 1) return 'Tier 1 (Sessions 1–12 | ~Month 1)';
-    if (tier === 2) return 'Tier 2 (Sessions 13–36 | ~Months 2–3)';
-    if (tier === 3) return 'Tier 3 (Sessions 37–71 | Month 4+)';
-    return 'Tier 4 (Sessions 72+ | Month 6+)';
-  }
-
-  function getPlugHoursForTier(tier) {
-    if (tier === 1) return 4;
-    if (tier === 2) return 8;
-    if (tier === 3) return 16;
-    return 32;
-  }
-
-  function getSissyClothesHoursForTier(tier) {
-    if (tier === 1) return 24;
-    if (tier === 2) return 48;
-    if (tier === 3) return 96;
-    return 192;
-  }
-
-  function getPlapsForTier(tier) {
-    if (tier === 1) return 25;
-    if (tier === 2) return 50;
-    if (tier === 3) return 100;
-    return 200;
-  }
-
-  function getRewardTimeLimitSec(tier) {
-    const t = tier || getTier();
-    if (t === 1) return 600; // 10 min
-    if (t === 2) return 300; // 5 min
-    if (t === 3) return 120; // 2 min
-    return 60; // 1 min
-  }
-
-  function getRedemptionMinRoll(tier) {
-    const t = tier || getTier();
-    if (t === 1) return 2; // 2-6 (83%)
-    if (t === 2) return 3; // 3-6 (67%)
-    if (t === 3) return 4; // 4-6 (50%)
-    return 5; // 5-6 (33%)
-  }
-
-  function isChastityActive() {
-    return Boolean(state.chastityRuleUnlocked || state.reward1Removed);
-  }
-
-  function getDieVResult(val, tier) {
-    const t = tier || getTier();
-    if (t === 1) return val <= 3 ? 3 : 4;
-    if (t === 2) return val <= 2 ? 3 : (val <= 4 ? 4 : 5);
-    if (val === 1) return 3;
-    if (val <= 3) return 4;
-    if (val <= 5) return 5;
-    return 6;
-  }
-
-  function getDieWObj(val, tier) {
-    const t = tier || getTier();
-    return TIER_W[Math.min(t, 3)][val] || TIER_W[1][1];
-  }
-
-  function getDieXEntries() {
-    const tier = getTier();
-    const plugHrs = getPlugHoursForTier(tier);
-    const clothesHrs = getSissyClothesHoursForTier(tier);
-    const chastityOn = isChastityActive();
-    const plaps = getPlapsForTier(tier);
-    const item1 = chastityOn ? `${plaps} Plaps` : 'Chastity 4 hours';
-    const item2 = `Butt Plug ${plugHrs} hours`;
-    const item3 = `Sissy Clothes ${clothesHrs} hours`;
-    const sleepExtras = chastityOn ? 'plug, and sissy lingerie' : 'cage, plug, and sissy lingerie';
-    return {
-      1: { label: item1, plaps: chastityOn ? plaps : 0, chastityHrs: chastityOn ? 0 : 4, plugHrs: 0, clothesHrs: 0, sleep: '' },
-      2: { label: item2, plaps: 0, chastityHrs: 0, plugHrs: plugHrs, clothesHrs: 0, sleep: '' },
-      3: { label: item3, plaps: 0, chastityHrs: 0, plugHrs: 0, clothesHrs: clothesHrs, sleep: '' },
-      4: { label: `${item1} + ${item2}`, plaps: chastityOn ? plaps : 0, chastityHrs: chastityOn ? 0 : 4, plugHrs: plugHrs, clothesHrs: 0, sleep: '' },
-      5: { label: `${item1} + ${item2} + ${item3}`, plaps: chastityOn ? plaps : 0, chastityHrs: chastityOn ? 0 : 4, plugHrs: plugHrs, clothesHrs: clothesHrs, sleep: '' },
-      6: { label: `${item1} + ${item2} + ${item3}, and sleep with your ${sleepExtras}`, plaps: chastityOn ? plaps : 0, chastityHrs: chastityOn ? 0 : 4, plugHrs: plugHrs, clothesHrs: clothesHrs, sleep: `Sleep with your ${sleepExtras}` }
-    };
-  }
-
-  function getDieYResult(val) {
-    const base = DIE_Y_DATA[val] ? DIE_Y_DATA[val].label : '';
-    return (isChastityActive() && val !== 1 && val !== 4) ? `${base} (must be finished in Chastity)` : base;
-  }
-
-  function randDie(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  }
-
-  // Strictly rolls from [2, 3, 5, 6] when Chastity Rule is active
-  function rollDieYValue() {
-    if (isChastityActive()) {
-      const pool = [2, 3, 5, 6];
-      return pool[Math.floor(Math.random() * pool.length)];
-    }
-    return randDie(1, 6);
-  }
-
-  function formatHMS(totalSec) {
-    const s = Math.max(0, Math.floor(totalSec));
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    const sec = s % 60;
-    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-  }
-
-  function makeDieSVG(val, badge, isPurple) {
-    const pips = {
-      1: [[50,50]], 2: [[28,28],[72,72]], 3: [[28,28],[50,50],[72,72]],
-      4: [[28,28],[72,28],[28,72],[72,72]], 5: [[28,28],[72,28],[50,50],[28,72],[72,72]],
-      6: [[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]
-    };
-    const fill1 = isPurple ? '#7b2cbf' : '#ff2e97';
-    const fill2 = isPurple ? '#b84dff' : '#9d4edd';
-    const gradId = 'dg_' + badge + '_' + Math.random().toString(36).slice(2, 7);
-    const circles = (val && pips[val])
-      ? pips[val].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="8.5" fill="#fff" />`).join('')
-      : `<text x="50" y="60" text-anchor="middle" fill="#fff" font-size="34" font-weight="800">?</text>`;
-    return `
-      <svg width="76" height="76" viewBox="0 0 100 100" aria-label="Die ${badge} showing ${val || 'unrolled'}">
-        <defs><linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${fill1}" /><stop offset="100%" stop-color="${fill2}" />
-        </linearGradient></defs>
-        <rect x="6" y="6" width="88" height="88" rx="18" fill="url(#${gradId})" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
-        ${circles}
-      </svg>
-      <span class="die-badge">${badge}</span>
-    `;
-  }
-
-  function animateWrap(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.remove('rolling');
-    void el.offsetWidth;
-    el.classList.add('rolling');
-  }
-
-  function addLog(die, val, detail) {
-    state.latest[die] = { val, detail };
-    state.history.unshift({
-      time: `${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })} ${new Date().toLocaleDateString()}`,
-      die, val, detail
-    });
-    if (state.history.length > 80) state.history.pop();
-    safeSave();
-  }
-
-  function queuePunishment(sourceLabel, multiplier, redeemable) {
-    const xRoll = randDie(1, 6);
-    const entry = getDieXEntries()[xRoll];
-    const plaps = entry.plaps * multiplier;
-    const plugHrs = entry.plugHrs * multiplier;
-    const clothesHrs = entry.clothesHrs * multiplier;
-    const chastityHrs = entry.chastityHrs * multiplier;
-    const totalDurationSec = (plugHrs + clothesHrs + chastityHrs) * 3600;
-    const item = {
-      id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      createdAt: new Date().toLocaleString(),
-      source: `${sourceLabel} → Die X=${xRoll} (×${multiplier})`,
-      plaps, plugHrs, clothesHrs, chastityHrs,
-      sleep: entry.sleep,
-      remainingSec: totalDurationSec,
-      running: false,
-      lastTickMs: null,
-      redeemable: Boolean(redeemable),
-      status: 'active' // active | redeemed | completed
-    };
-    state.punishments.unshift(item);
-    addLog('X', xRoll, `[Stacked ×${multiplier}] ${sourceLabel}`);
-    safeSave();
-    renderAll();
-    showToast(`Punishment stacked: Die X=${xRoll} ×${multiplier}!`);
-  }
-
-  // Live tick for active running punishments
-  function syncRunningPunishmentTimers() {
-    const now = Date.now();
-    let changed = false;
-    state.punishments.forEach(p => {
-      if (p.status === 'active' && p.running && p.lastTickMs) {
-        const elapsed = Math.floor((now - p.lastTickMs) / 1000);
-        if (elapsed > 0) {
-          p.remainingSec = Math.max(0, p.remainingSec - elapsed);
-          p.lastTickMs = now;
-          changed = true;
-          if (p.remainingSec === 0) {
-            p.running = false;
-            p.lastTickMs = null;
-          }
-        }
+  ['sHtFt','sHtIn','sUBStart','sBustStart','sWaistStart','sWaistGoal','sUBGoal','sBustDiffGoal'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      if ((id === 'sHtFt' || id === 'sHtIn') && setupPreset !== 'custom') {
+        applyPresetToInputs('s', setupPreset, document.getElementById('sHtFt').value, document.getElementById('sHtIn').value);
+      } else if (id === 'sWaistGoal' || id === 'sUBStart' || id === 'sWaistStart') {
+        const ubStart = Number(document.getElementById('sUBStart').value);
+        const wStart = Number(document.getElementById('sWaistStart').value);
+        const wGoal = Number(document.getElementById('sWaistGoal').value);
+        document.getElementById('sUBGoal').value = estimateGoalUB(ubStart, wStart, wGoal);
       }
-    });
-    if (changed) safeSave();
-  }
-
-  function renderPunishmentTotals() {
-    let plaps = 0, plugHrs = 0, clothesHrs = 0, chastityHrs = 0, activeCount = 0;
-    state.punishments.forEach(p => {
-      if (p.status === 'active') {
-        activeCount++;
-        plaps += p.plaps || 0;
-        plugHrs += p.plugHrs || 0;
-        clothesHrs += p.clothesHrs || 0;
-        chastityHrs += p.chastityHrs || 0;
-      }
-    });
-    document.getElementById('sumPlapsTop').textContent = plaps;
-    document.getElementById('sumPlugTop').textContent = `${plugHrs}h`;
-    document.getElementById('sumClothesTop').textContent = `${clothesHrs}h`;
-    document.getElementById('sumChastityTop').textContent = `${chastityHrs}h`;
-    document.getElementById('activePunishCountBadge').textContent = `${activeCount} Active`;
-  }
-
-  // =========================================================================
-  // 4. RENDERERS
-  // =========================================================================
-  function renderChecklist(containerId, items, checksArr, prefix, interactive) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    container.innerHTML = items.map((item, idx) => {
-      const checked = Boolean(checksArr && checksArr[idx]);
-      const moreId = `${prefix}_more_${item.id}`;
-      return `
-        <div class="check-card ${checked ? 'done' : ''}">
-          <div class="check-row">
-            <label class="check-label">
-              ${interactive ? `<input type="checkbox" data-check-idx="${idx}" data-check-prefix="${prefix}" ${checked ? 'checked' : ''} />` : `<span style="color:var(--pink-bright);">☐</span>`}
-              <span class="check-text" style="font-size:0.89rem;">${escapeHtml(item.text)}</span>
-            </label>
-            <div class="btn-row">
-              ${item.timerSeconds ? `<button type="button" class="btn secondary small" data-preset="${item.timerSeconds}">⏱ ${item.timerSeconds}s</button>` : ''}
-              <button type="button" class="more-btn" data-toggle-more="${moreId}" aria-expanded="false">more ▸</button>
-            </div>
-          </div>
-          <div class="more-panel" id="${moreId}">
-            <div><strong>How to perform:</strong> ${escapeHtml(item.how)}</div>
-            <div class="cue-line"><strong>Cue / Tip:</strong> ${escapeHtml(item.cue)}</div>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  function renderAll() {
-    syncRunningPunishmentTimers();
-    renderPunishmentTotals();
-
-    const tier = getTier();
-    const chastityOn = isChastityActive();
-    const rewardLimitSec = getRewardTimeLimitSec(tier);
-    const minRedeem = getRedemptionMinRoll(tier);
-    const redeemPct = Math.round(((7 - minRedeem) / 6) * 100);
-
-    document.getElementById('hdrTier').textContent = getTierLabel(tier);
-    document.getElementById('hdrSessions').textContent = `Completed: ${state.completedSessions}`;
-    document.getElementById('chastityBanner').classList.toggle('active', chastityOn);
-    document.getElementById('redemptionOddsBadge').textContent = `Tier ${tier} Redemption: ${minRedeem}–6 clears (${redeemPct}%)`;
-
-    ['V', 'W', 'X', 'Y', 'Z'].forEach(d => {
-      const el = document.getElementById('last' + d);
-      if (el) el.textContent = state.latest[d] ? state.latest[d].val : '—';
-    });
-
-    // Checklists
-    renderChecklist('warmupList', WARMUP_ITEMS, state.warmupChecks, 'warmup', true);
-    renderChecklist('flexList', FLEX_ITEMS, state.flexChecks, 'flex', true);
-    renderChecklist('rulesWarmupList', WARMUP_ITEMS, null, 'rwarmup', false);
-    renderChecklist('rulesFlexList', FLEX_ITEMS, null, 'rflex', false);
-
-    const wCount = state.warmupChecks.filter(Boolean).length;
-    document.getElementById('warmupStatusBadge').textContent = state.warmupAdminOverride ? 'Admin Unlocked' : `${wCount} / 5 Checked`;
-    document.getElementById('btnToggleSkipWarmup').textContent = state.warmupAdminOverride ? 'Admin Override: Active (Click to Lock)' : 'Admin Override: Unlock Dice';
-    document.getElementById('flexStatusBadge').textContent = `${state.flexChecks.filter(Boolean).length} / 7 Checked`;
-
-    const unlocked = state.warmupAdminOverride || state.warmupChecks.every(Boolean);
-    document.getElementById('btnRollGV').disabled = !unlocked;
-    document.getElementById('btnRollGW').disabled = !unlocked;
-
-    // Session progress
-    const target = state.sessionTargetSets;
-    const done = state.sessionCompletedSets;
-    if (target) {
-      document.getElementById('sessionSetLabel').textContent = `Sets: ${done} / ${target} (Die V=${state.lastDieVRawRoll || '?'})`;
-      document.getElementById('sessionProgressFill').style.width = `${Math.min(100, Math.round((done / target) * 100))}%`;
-      document.getElementById('btnCompleteSet').disabled = done >= target;
-      document.getElementById('btnFinishSession').disabled = done < target;
-    } else {
-      document.getElementById('sessionSetLabel').textContent = 'Roll Die V to start';
-      document.getElementById('sessionProgressFill').style.width = '0%';
-      document.getElementById('btnCompleteSet').disabled = true;
-      document.getElementById('btnFinishSession').disabled = true;
-    }
-
-    document.getElementById('activeModifiers').innerHTML = state.sessionActiveZ
-      .map(z => `<span class="mod-chip">${escapeHtml(z.text)} (${z.setsLeft} sets left)</span>`).join('');
-    document.getElementById('tier4ModLabel').textContent =
-      (tier >= 4 && state.tier4ModifierRoll) ? `Tier 4 Mod: ${TIER_4_MODS[state.tier4ModifierRoll].label}` : '';
-
-    // Guided Dice
-    const lv = state.latest.V, lw = state.latest.W, lx = state.latest.X, ly = state.latest.Y, lz = state.latest.Z;
-    const xEntries = getDieXEntries();
-
-    document.getElementById('svgWrap-gV').innerHTML = makeDieSVG(lv ? lv.val : null, 'V', false);
-    document.getElementById('res-gV').innerHTML = lv ? `<strong>${lv.val}:</strong> ${escapeHtml(lv.detail)}` : (unlocked ? 'Ready to roll!' : 'Complete Rule 0 warm-up to unlock.');
-
-    document.getElementById('svgWrap-gW').innerHTML = makeDieSVG(lw ? lw.val : null, 'W', false);
-    document.getElementById('res-gW').innerHTML = lw
-      ? `<div><strong>${lw.val}:</strong> ${escapeHtml(lw.detail)}</div><button type="button" class="more-btn" data-toggle-more="gW_more">more ▸</button><div class="more-panel" id="gW_more">${escapeHtml(getDieWObj(lw.val, tier).how)}</div>`
-      : (unlocked ? 'Ready to roll!' : 'Complete Rule 0 warm-up to unlock.');
-
-    document.getElementById('svgWrap-gZ').innerHTML = makeDieSVG(lz ? lz.val : null, 'Z', true);
-    document.getElementById('res-gZ').innerHTML = lz ? `<strong>${lz.val}:</strong> ${escapeHtml(lz.detail)}` : 'Roll between every set.';
-
-    document.getElementById('svgWrap-gX').innerHTML = makeDieSVG(lx ? lx.val : null, 'X', true);
-    document.getElementById('res-gX').innerHTML = lx ? `<strong>${lx.val}:</strong> ${escapeHtml(xEntries[lx.val].label)}` : 'Roll if you give up!';
-
-    const yBlockedGuided = ly && chastityOn && (ly.val === 1 || ly.val === 4);
-    const yValGuided = (ly && !yBlockedGuided) ? ly.val : null;
-    document.getElementById('svgWrap-gY').innerHTML = makeDieSVG(yValGuided, 'Y', false);
-    document.getElementById('res-gY').innerHTML = yValGuided
-      ? `<strong>${yValGuided}:</strong> ${escapeHtml(getDieYResult(yValGuided))}`
-      : (chastityOn ? '🔒 Chastity Rule Active (Rolling 2, 3, 5, 6 only)' : 'Roll if you complete all sets!');
-
-    document.getElementById('reward1LockWrap').style.display = (ly && ly.val === 1 && !chastityOn) ? 'block' : 'none';
-
-    // Die Y Timed Win/Fail / Auto x6 box
-    const yBox = document.getElementById('yTimedBoxGuided');
-    if (yValGuided && yValGuided <= 5) {
-      const mult = state.lastDieVRawRoll || 1;
-      yBox.style.display = 'flex';
-      yBox.className = 'y-action-box';
-      yBox.innerHTML = `
-        <div style="font-size:0.8rem;color:var(--muted);">Tier ${tier} limit: <strong>${Math.round(rewardLimitSec/60)} min</strong></div>
-        <button type="button" class="btn secondary small" data-preset="${rewardLimitSec}">⏱ Start ${Math.round(rewardLimitSec/60)}m Reward Timer</button>
-        <div class="btn-row" style="justify-content:center;">
-          <button type="button" class="btn success small" id="btnYWin">✅ Finished in Time (Win)</button>
-          <button type="button" class="btn danger small" id="btnYFail">❌ Failed (Die X × ${mult})</button>
-        </div>
-      `;
-    } else if (yValGuided === 6) {
-      yBox.style.display = 'flex';
-      yBox.className = 'y-action-box';
-      yBox.innerHTML = `
-        <div style="font-size:0.82rem;color:#ffadc0;"><strong>No Cumming!</strong> Automatic <strong>×6</strong> multiplier on Die X.</div>
-        <button type="button" class="btn danger small" id="btnY6Punish">⚡ Roll Die X × 6 &amp; Stack Punishment</button>
-      `;
-    } else {
-      yBox.style.display = 'none';
-      yBox.innerHTML = '';
-    }
-
-    // Free Roll Dice
-    ['V', 'W', 'X', 'Y', 'Z'].forEach(d => {
-      const l = state.latest[d];
-      const yBlocked = (d === 'Y' && l && chastityOn && (l.val === 1 || l.val === 4));
-      const valShow = (l && !yBlocked) ? l.val : null;
-      document.getElementById('svgWrap-f' + d).innerHTML = makeDieSVG(valShow, d, d === 'X' || d === 'Z');
-      document.getElementById('res-f' + d).innerHTML = valShow
-        ? `<strong>${valShow}:</strong> ${escapeHtml(d === 'X' ? xEntries[valShow].label : (d === 'Y' ? getDieYResult(valShow) : l.detail))}`
-        : (d === 'Y' && chastityOn ? '🔒 Chastity Rule Active (Rolling 2, 3, 5, 6 only)' : 'Free roll anytime.');
-    });
-
-    // Active Punishments Tab
-    const hasRedeemable = state.punishments.some(p => p.status === 'active' && p.redeemable);
-    const btnRedeem = document.getElementById('btnRollRedemptionTab');
-    btnRedeem.disabled = !(state.redemptionUnlocked && hasRedeemable);
-    btnRedeem.textContent = (state.redemptionUnlocked && hasRedeemable)
-      ? `🎲 Roll for Redemption (${minRedeem}–6 clears)`
-      : '🎲 Roll for Redemption (Win Reward First)';
-
-    const punishList = document.getElementById('punishList');
-    if (state.punishments.length === 0) {
-      punishList.innerHTML = '<div class="subtext">No punishments queued. Keep crushing your rewards!</div>';
-    } else {
-      punishList.innerHTML = state.punishments.map(p => `
-        <div class="punish-card ${p.status}">
-          <div class="punish-header">
-            <div>
-              <strong>${escapeHtml(p.source)}</strong>
-              <span class="subtext" style="margin-left:6px;font-size:0.76rem;">${escapeHtml(p.createdAt)}</span>
-            </div>
-            <div class="btn-row">
-              ${p.redeemable && p.status === 'active' ? `<span class="pill purple">Redeemable</span>` : ''}
-              <span class="pill ${p.status === 'active' ? 'danger' : 'green'}">${p.status.toUpperCase()}</span>
-            </div>
-          </div>
-          <div class="punish-breakdown">
-            ${p.plaps ? `<span class="p-tag">Plaps: <strong>${p.plaps}</strong></span>` : ''}
-            ${p.plugHrs ? `<span class="p-tag">Butt Plug: <strong>${p.plugHrs}h</strong></span>` : ''}
-            ${p.clothesHrs ? `<span class="p-tag">Sissy Clothes: <strong>${p.clothesHrs}h</strong></span>` : ''}
-            ${p.chastityHrs ? `<span class="p-tag">Chastity: <strong>${p.chastityHrs}h</strong></span>` : ''}
-            ${p.sleep ? `<span class="p-tag">${escapeHtml(p.sleep)}</span>` : ''}
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-            <div class="punish-timer">${p.remainingSec > 0 ? formatHMS(p.remainingSec) : (p.plaps ? 'Task Only' : '00:00:00')}</div>
-            ${p.status === 'active' ? `
-              <div class="btn-row">
-                ${(p.plugHrs || p.clothesHrs || p.chastityHrs) ? `<button type="button" class="btn secondary small" data-punish-toggle="${p.id}">${p.running ? '⏸ Pause' : '▶ Start'}</button>` : ''}
-                <button type="button" class="btn success small" data-punish-done="${p.id}">✅ Mark Completed</button>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // Rules Tables
-    document.getElementById('rulesTierBadge').textContent = `Tier ${tier}`;
-    document.getElementById('rulesXModeBadge').textContent = chastityOn ? 'Chastity Rule Mode (Plapping)' : 'Standard Mode';
-
-    document.querySelector('#tableV tbody').innerHTML = [1,2,3,4,5,6].map(n => `<tr><td><strong>${n}</strong></td><td>${getDieVResult(n, tier)} Sets</td></tr>`).join('');
-    document.querySelector('#tableW tbody').innerHTML = [1,2,3,4,5,6].map(n => {
-      const obj = getDieWObj(n, tier);
-      return `<tr><td><strong>${n}</strong></td><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>${escapeHtml(obj.label)}</span><button type="button" class="more-btn" data-toggle-more="tw_m_${n}">more ▸</button></div><div class="more-panel" id="tw_m_${n}">${escapeHtml(obj.how)}</div></td></tr>`;
-    }).join('');
-    document.querySelector('#tableT4 tbody').innerHTML = `
-      <tr><td><strong>1–2</strong></td><td>${escapeHtml(TIER_4_MODS[1].label)}</td></tr>
-      <tr><td><strong>3–4</strong></td><td>${escapeHtml(TIER_4_MODS[3].label)}</td></tr>
-      <tr><td><strong>5–6</strong></td><td>${escapeHtml(TIER_4_MODS[5].label)}</td></tr>
-    `;
-    document.querySelector('#tableX tbody').innerHTML = [1,2,3,4,5,6].map(n => `<tr><td><strong>${n}</strong></td><td>${escapeHtml(xEntries[n].label)}</td></tr>`).join('');
-    document.querySelector('#tableY tbody').innerHTML = [1,2,3,4,5,6].map(n => {
-      const struck = chastityOn && (n === 1 || n === 4);
-      return `<tr class="${struck ? 'struck' : ''}"><td><strong>${n}</strong></td><td>${escapeHtml(struck ? DIE_Y_DATA[n].label : getDieYResult(n))}${struck ? '<span class="removed-tag">REMOVED FOREVER</span>' : ''}</td></tr>`;
-    }).join('');
-    document.querySelector('#tableZ tbody').innerHTML = [1,2,3,4,5,6].map(n => `<tr><td><strong>${n}</strong></td><td>${escapeHtml(DIE_Z_DATA[n].label)}</td></tr>`).join('');
-
-    // History Log
-    const logList = document.getElementById('logList');
-    logList.innerHTML = state.history.length === 0
-      ? '<div class="subtext">No rolls logged yet.</div>'
-      : state.history.map(h => `<div class="log-item"><div><strong>Die ${escapeHtml(h.die)} → ${escapeHtml(h.val)}</strong>: ${escapeHtml(h.detail)}</div><div class="time">${escapeHtml(h.time)}</div></div>`).join('');
-  }
-
-  // =========================================================================
-  // 5. DICE ROLLERS & GENERAL TIMER
-  // =========================================================================
-  function doRollV(wrapId) {
-    const val = randDie(1, 6);
-    const sets = getDieVResult(val);
-    state.lastDieVRawRoll = val;
-    state.sessionTargetSets = sets;
-    state.sessionCompletedSets = 0;
-    addLog('V', val, `${sets} Sets (raw roll ${val} saved for Y multiplier)`);
-    animateWrap(wrapId);
-    renderAll();
-    showToast(`Die V rolled ${val}: ${sets} Sets!`);
-  }
-  function doRollW(wrapId) {
-    const val = randDie(1, 6);
-    addLog('W', val, getDieWObj(val).label);
-    animateWrap(wrapId);
-    renderAll();
-  }
-  function doRollX(wrapId) {
-    const val = randDie(1, 6);
-    addLog('X', val, getDieXEntries()[val].label);
-    animateWrap(wrapId);
-    renderAll();
-  }
-  function doRollY(wrapId) {
-    const val = rollDieYValue();
-    addLog('Y', val, getDieYResult(val));
-    animateWrap(wrapId);
-    renderAll();
-    showToast(isChastityActive() ? `Die Y rolled ${val} (Chastity Rule: 2, 3, 5, 6 only)` : `Die Y rolled ${val}!`);
-  }
-  function doRollZ(wrapId) {
-    const val = randDie(1, 6);
-    const text = DIE_Z_DATA[val].label;
-    if (val === 1 || val === 3 || val === 6) state.sessionActiveZ.push({ text, setsLeft: 3 });
-    addLog('Z', val, text);
-    animateWrap(wrapId);
-    renderAll();
-  }
-
-  let timerSec = 30;
-  let timerInt = null;
-  function updateTimerDisplay() {
-    const m = Math.floor(timerSec / 60);
-    const s = timerSec % 60;
-    document.getElementById('timerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  }
-  function setTimerPreset(sec) {
-    clearInterval(timerInt);
-    timerInt = null;
-    timerSec = sec;
-    document.getElementById('btnTimerToggle').textContent = 'Start';
-    document.getElementById('timerHint').textContent = `Preset ${sec}s`;
-    updateTimerDisplay();
-  }
-
-  // =========================================================================
-  // 6. EVENT BINDING
-  // =========================================================================
-  document.addEventListener('DOMContentLoaded', () => {
-    state = safeLoad();
-    renderAll();
-    updateTimerDisplay();
-
-    // Live 1-second ticker for running punishments
-    setInterval(() => {
-      const anyRunning = state.punishments.some(p => p.status === 'active' && p.running);
-      if (anyRunning) {
-        syncRunningPunishmentTimers();
-        renderAll();
-      }
-    }, 1000);
-
-    document.addEventListener('click', (e) => {
-      const moreBtn = e.target.closest('[data-toggle-more]');
-      if (moreBtn) {
-        const panel = document.getElementById(moreBtn.dataset.toggleMore);
-        if (panel) {
-          const isOpen = panel.classList.toggle('open');
-          moreBtn.textContent = isOpen ? 'less ▾' : 'more ▸';
-          moreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        }
-        return;
-      }
-
-      const presetBtn = e.target.closest('[data-preset]');
-      if (presetBtn) {
-        setTimerPreset(Number(presetBtn.dataset.preset));
-        showToast(`Timer set to ${presetBtn.dataset.preset}s`);
-        return;
-      }
-
-      if (e.target.closest('[data-open-modal="clear"]')) {
-        document.getElementById('clearModal').classList.add('open');
-        return;
-      }
-
-      if (e.target.id === 'btnYWin') {
-        state.redemptionUnlocked = true;
-        safeSave();
-        renderAll();
-        const hasRed = state.punishments.some(p => p.status === 'active' && p.redeemable);
-        showToast(hasRed ? 'Reward Won! Redemption roll unlocked in Active Punishments!' : 'Reward Won! Done for the day!');
-        return;
-      }
-
-      if (e.target.id === 'btnYFail') {
-        const mult = state.lastDieVRawRoll || 1;
-        const yVal = state.latest.Y ? state.latest.Y.val : '?';
-        queuePunishment(`Failed Y${yVal} × Die V${mult}`, mult, true);
-        return;
-      }
-
-      if (e.target.id === 'btnY6Punish') {
-        queuePunishment('Y6 (No Cumming!) Auto ×6', 6, false);
-        return;
-      }
-
-      const pToggle = e.target.closest('[data-punish-toggle]');
-      if (pToggle) {
-        const item = state.punishments.find(p => p.id === pToggle.dataset.punishToggle);
-        if (item) {
-          item.running = !item.running;
-          item.lastTickMs = item.running ? Date.now() : null;
-          safeSave();
-          renderAll();
-        }
-        return;
-      }
-
-      const pDone = e.target.closest('[data-punish-done]');
-      if (pDone) {
-        const item = state.punishments.find(p => p.id === pDone.dataset.punishDone);
-        if (item) {
-          item.status = 'completed';
-          item.running = false;
-          item.lastTickMs = null;
-          safeSave();
-          renderAll();
-          showToast('Punishment marked completed!');
-        }
-      }
-    });
-
-    document.addEventListener('change', (e) => {
-      const cb = e.target.closest('[data-check-prefix]');
-      if (!cb) return;
-      const idx = Number(cb.dataset.checkIdx);
-      if (cb.dataset.checkPrefix === 'warmup') state.warmupChecks[idx] = cb.checked;
-      else if (cb.dataset.checkPrefix === 'flex') state.flexChecks[idx] = cb.checked;
-      safeSave();
-      renderAll();
-    });
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
-      });
-    });
-
-    document.getElementById('btnRollGV').addEventListener('click', () => doRollV('svgWrap-gV'));
-    document.getElementById('btnRollGW').addEventListener('click', () => doRollW('svgWrap-gW'));
-    document.getElementById('btnRollGX').addEventListener('click', () => doRollX('svgWrap-gX'));
-    document.getElementById('btnRollGY').addEventListener('click', () => doRollY('svgWrap-gY'));
-    document.getElementById('btnRollGZ').addEventListener('click', () => doRollZ('svgWrap-gZ'));
-
-    document.getElementById('btnRollFV').addEventListener('click', () => doRollV('svgWrap-fV'));
-    document.getElementById('btnRollFW').addEventListener('click', () => doRollW('svgWrap-fW'));
-    document.getElementById('btnRollFX').addEventListener('click', () => doRollX('svgWrap-fX'));
-    document.getElementById('btnRollFY').addEventListener('click', () => doRollY('svgWrap-fY'));
-    document.getElementById('btnRollFZ').addEventListener('click', () => doRollZ('svgWrap-fZ'));
-
-    document.getElementById('btnToggleSkipWarmup').addEventListener('click', () => {
-      state.warmupAdminOverride = !state.warmupAdminOverride;
-      safeSave();
-      renderAll();
-    });
-    document.getElementById('btnResetFlex').addEventListener('click', () => {
-      state.flexChecks = [false, false, false, false, false, false, false];
-      safeSave();
-      renderAll();
-    });
-
-    document.getElementById('btnCompleteSet').addEventListener('click', () => {
-      if (state.sessionTargetSets && state.sessionCompletedSets < state.sessionTargetSets) {
-        state.sessionCompletedSets++;
-        state.sessionActiveZ = state.sessionActiveZ.map(z => ({ text: z.text, setsLeft: z.setsLeft - 1 })).filter(z => z.setsLeft > 0);
-        safeSave();
-        renderAll();
-      }
-    });
-
-    function resetSessionOnly() {
-      state.warmupChecks = [false, false, false, false, false];
-      state.warmupAdminOverride = false;
-      state.sessionTargetSets = null;
-      state.sessionCompletedSets = 0;
-      state.sessionActiveZ = [];
-      safeSave();
-      renderAll();
-    }
-
-    document.getElementById('btnFinishSession').addEventListener('click', () => {
-      state.completedSessions++;
-      state.lastSessionTimestamp = Date.now();
-      resetSessionOnly();
-      showToast(`Session Complete! (${state.completedSessions} total)`);
-    });
-    document.getElementById('btnResetSession').addEventListener('click', resetSessionOnly);
-    document.getElementById('btnResetSession2').addEventListener('click', resetSessionOnly);
-
-    document.getElementById('btnLockReward1').addEventListener('click', () => {
-      state.chastityRuleUnlocked = true;
-      state.reward1Removed = true;
-      safeSave();
-      renderAll();
-      showToast('Chastity Rule permanently locked! Die Y now rolls 2, 3, 5, 6 only.');
-    });
-
-    // Redemption roll
-    document.getElementById('btnRollRedemptionTab').addEventListener('click', () => {
-      const target = state.punishments.find(p => p.status === 'active' && p.redeemable);
-      if (!target) return;
-      const roll = randDie(1, 6);
-      const minRoll = getRedemptionMinRoll();
-      const box = document.getElementById('redemptionResultBox');
-      state.redemptionUnlocked = false;
-      if (roll >= minRoll) {
-        target.status = 'redeemed';
-        target.running = false;
-        box.innerHTML = `<div class="callout success" style="margin-bottom:10px;"><strong>🎲 Rolled ${roll} (Needed ${minRoll}–6) — REDEEMED!</strong> "${escapeHtml(target.source)}" has been cleared.</div>`;
-        showToast(`Redemption Success! Rolled ${roll}`);
-      } else {
-        box.innerHTML = `<div class="callout danger" style="margin-bottom:10px;"><strong>🎲 Rolled ${roll} (Needed ${minRoll}–6) — Failed Redemption.</strong> The punishment remains active.</div>`;
-        showToast(`Redemption Failed. Rolled ${roll}`);
-      }
-      safeSave();
-      renderAll();
-    });
-
-    document.getElementById('btnClearFinishedPunish').addEventListener('click', () => {
-      state.punishments = state.punishments.filter(p => p.status === 'active');
-      safeSave();
-      renderAll();
-    });
-
-    // General timer controls
-    document.getElementById('btnTimerToggle').addEventListener('click', () => {
-      if (timerInt) {
-        clearInterval(timerInt);
-        timerInt = null;
-        document.getElementById('btnTimerToggle').textContent = 'Resume';
-        document.getElementById('timerHint').textContent = 'Paused';
-      } else {
-        if (timerSec <= 0) timerSec = 30;
-        document.getElementById('btnTimerToggle').textContent = 'Pause';
-        document.getElementById('timerHint').textContent = 'Running...';
-        timerInt = setInterval(() => {
-          timerSec--;
-          updateTimerDisplay();
-          if (timerSec <= 0) {
-            clearInterval(timerInt);
-            timerInt = null;
-            document.getElementById('btnTimerToggle').textContent = 'Start';
-            document.getElementById('timerHint').textContent = 'Done!';
-            showToast('Timer finished!');
-          }
-        }, 1000);
-      }
-    });
-    document.getElementById('btnTimerReset').addEventListener('click', () => setTimerPreset(30));
-
-    // Admin panel
-    document.querySelectorAll('[data-set-sessions]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.completedSessions = Number(btn.dataset.setSessions);
-        safeSave();
-        renderAll();
-        showToast(`Completed sessions set to ${state.completedSessions}`);
-      });
-    });
-    document.getElementById('btnForceY1').addEventListener('click', () => {
-      state.chastityRuleUnlocked = false;
-      state.reward1Removed = false;
-      addLog('Y', 1, DIE_Y_DATA[1].label);
-      renderAll();
-      showToast('Forced Die Y = 1 (Test)');
-    });
-    document.getElementById('btnToggleChastityAdmin').addEventListener('click', () => {
-      const next = !isChastityActive();
-      state.chastityRuleUnlocked = next;
-      state.reward1Removed = next;
-      safeSave();
-      renderAll();
-      showToast(next ? 'Chastity Rule locked (Admin)' : 'Chastity Rule unlocked (Admin)');
-    });
-    document.getElementById('btnRollTier4Mod').addEventListener('click', () => {
-      state.tier4ModifierRoll = randDie(1, 6);
-      safeSave();
-      renderAll();
-    });
-    document.getElementById('btnClearTier4Mod').addEventListener('click', () => {
-      state.tier4ModifierRoll = null;
-      safeSave();
-      renderAll();
-    });
-
-    // Clear modal
-    const modal = document.getElementById('clearModal');
-    document.getElementById('btnModalCancel').addEventListener('click', () => modal.classList.remove('open'));
-    document.getElementById('btnModalResetSession').addEventListener('click', () => {
-      resetSessionOnly();
-      modal.classList.remove('open');
-      showToast('Session reset only.');
-    });
-    document.getElementById('btnModalClearAll').addEventListener('click', () => {
-      state = defaultState();
-      try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      memoryFallback = null;
-      modal.classList.remove('open');
-      renderAll();
-      showToast('All roll memory cleared & rule unlocked.');
-    });
-
-    // JSON backup
-    document.getElementById('btnExportJson').addEventListener('click', () => {
-      document.getElementById('jsonBox').value = JSON.stringify(state, null, 2);
-      document.getElementById('jsonStatus').textContent = 'Exported current state.';
-    });
-    document.getElementById('btnCopyJson').addEventListener('click', () => {
-      const box = document.getElementById('jsonBox');
-      if (!box.value) box.value = JSON.stringify(state, null, 2);
-      box.select();
-      try {
-        document.execCommand('copy');
-        document.getElementById('jsonStatus').textContent = 'Copied to clipboard!';
-      } catch (e) {
-        document.getElementById('jsonStatus').textContent = 'Select and copy the text above.';
-      }
-    });
-    document.getElementById('btnImportJson').addEventListener('click', () => {
-      try {
-        state = Object.assign(defaultState(), JSON.parse(document.getElementById('jsonBox').value));
-        safeSave();
-        renderAll();
-        document.getElementById('jsonStatus').textContent = 'Imported successfully!';
-      } catch (e) {
-        document.getElementById('jsonStatus').textContent = 'Invalid JSON.';
-      }
+      updateSetupBra();
     });
   });
-})();
-</script>
 
-<script>
-(function() {
-  // Register Service Worker for offline caching
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
+  document.getElementById('sBimboDiff').addEventListener('input', (e) => {
+    document.getElementById('sBimboDiffLbl').textContent = `+${e.target.value}"`;
+    document.getElementById('sBustDiffGoal').value = e.target.value;
+    updateSetupBra();
+  });
+
+  const pickSetupPreset = (key) => {
+    setupPreset = key;
+    renderPresetGrid('sPresetGrid', setupPreset, pickSetupPreset);
+    applyPresetToInputs('s', key, document.getElementById('sHtFt').value, document.getElementById('sHtIn').value);
+    updateSetupBra();
+  };
+  renderPresetGrid('sPresetGrid', setupPreset, pickSetupPreset);
+  applyPresetToInputs('s', setupPreset, 5, 7);
+  updateSetupBra();
+}
+
+function renderSetupStep() {
+  document.querySelectorAll('.setup-step').forEach(el => {
+    el.classList.toggle('hidden', Number(el.dataset.step) !== curSetupStep);
+  });
+  const dots = document.getElementById('setupDots');
+  dots.innerHTML = Array.from({ length: 6 }, (_, i) =>
+    `<div class="step-dot ${i <= curSetupStep ? 'active' : ''}"></div>`).join('');
+  document.getElementById('setupBack').classList.toggle('hidden', curSetupStep === 0);
+  document.getElementById('setupNext').textContent = curSetupStep === 5 ? 'Lock & Hand Over' : 'Next';
+
+  if (curSetupStep === 5) {
+    const ws = Number(document.getElementById('sWaistStart').value);
+    const wg = Number(document.getElementById('sWaistGoal').value);
+    const hs = Number(document.getElementById('sHipStart').value);
+    const hg = Number(document.getElementById('sHipGoal').value);
+    document.getElementById('sGatePreview').innerHTML = GATES.map(g => {
+      const tw = (ws + (wg - ws) * g.pct).toFixed(2);
+      const th = (hs + (hg - hs) * g.pct).toFixed(2);
+      return `<div class="gate-row"><strong>${g.label} (${Math.round(g.pct * 100)}%)</strong><span>Waist ${tw}" • Hips ${th}"</span></div>`;
+    }).join('');
   }
+}
 
-  // Screen Wake Lock toggle
-  let wakeLock = null;
-  const wakeBtn = document.getElementById('btnWakeLock');
-  async function toggleWakeLock() {
-    if (!('wakeLock' in navigator)) {
-      if (wakeBtn) wakeBtn.textContent = 'Wake Lock: N/A';
-      return;
-    }
-    try {
-      if (wakeLock !== null) {
-        await wakeLock.release();
-        wakeLock = null;
-        if (wakeBtn) {
-          wakeBtn.textContent = 'Wake Lock: OFF';
-          wakeBtn.classList.remove('active');
+async function setupStep(delta) {
+  if (curSetupStep === 0 && delta > 0) {
+    const p1 = document.getElementById('sPass').value;
+    const p2 = document.getElementById('sPass2').value;
+    if (!p1 || p1 !== p2) { toast('Passwords must match'); return; }
+  }
+  if (curSetupStep === 5 && delta > 0) {
+    const passHash = await sha256Hex(document.getElementById('sPass').value);
+    const ub = Number(document.getElementById('sUBStart').value);
+    const b = Number(document.getElementById('sBustStart').value);
+    const diff = Number(document.getElementById('sBustDiffGoal').value);
+    const ubGoal = Number(document.getElementById('sUBGoal').value) || ub;
+    state = {
+      mistress: document.getElementById('sMistress').value.trim() || 'Mistress',
+      sissy: document.getElementById('sSissy').value.trim() || 'Sissy',
+      passHash,
+      archetype: setupPreset,
+      htFt: Number(document.getElementById('sHtFt').value),
+      htIn: Number(document.getElementById('sHtIn').value),
+      start: {
+        weight: Number(document.getElementById('sWStart').value),
+        waist: Number(document.getElementById('sWaistStart').value),
+        hip: Number(document.getElementById('sHipStart').value),
+        ub, bust: b
+      },
+      cur: {
+        weight: Number(document.getElementById('sWStart').value),
+        waist: Number(document.getElementById('sWaistStart').value),
+        hip: Number(document.getElementById('sHipStart').value),
+        ub, bust: b
+      },
+      goal: {
+        weight: Number(document.getElementById('sWGoal').value),
+        waist: Number(document.getElementById('sWaistGoal').value),
+        hip: Number(document.getElementById('sHipGoal').value),
+        ub: ubGoal,
+        bustDiff: diff
+      },
+      hrt: {
+        eDose: document.getElementById('sEDose').value,
+        eUnit: document.getElementById('sEUnit').value,
+        eRoute: document.getElementById('sERoute').value,
+        eSched: document.getElementById('sESched').value,
+        pDose: document.getElementById('sPDose').value,
+        pUnit: document.getElementById('sPUnit').value,
+        pRoute: document.getElementById('sPRoute').value,
+        pSched: document.getElementById('sPSched').value
+      },
+      chastity: document.getElementById('sChastity').value === 'on',
+      workoutFreq: Number(document.getElementById('sFreq').value) || 3,
+      measureFreqDays: Number(document.getElementById('sMeasureFreq').value) || 14,
+      lastMeasureDate: todayISO(),
+      lastWorkoutDate: null,
+      checkTime: document.getElementById('sCheckTime').value || '20:00',
+      email: document.getElementById('sEmail').value.trim(),
+      tier: 1,
+      approved: { 2: false, 3: false, 4: false, 5: false },
+      setsToday: 0, totalSets: 0
+    };
+    safeSet(JSON.stringify(state));
+    toast('Locked & handed over');
+    showApp();
+    return;
+  }
+  curSetupStep = Math.max(0, Math.min(5, curSetupStep + delta));
+  renderSetupStep();
+}
+
+/* ---------- Navigation & Rendering ---------- */
+function showApp() {
+  document.getElementById('setupView').classList.add('hidden');
+  document.getElementById('appView').classList.remove('hidden');
+  document.getElementById('bottomNav').classList.remove('hidden');
+  renderAll();
+}
+
+function switchTab(name) {
+  ['Workout', 'Punishments', 'Body', 'Admin'].forEach(t => {
+    document.getElementById('tab' + t).classList.toggle('hidden', t !== name);
+  });
+  document.querySelectorAll('#bottomNav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === name);
+  });
+  if (name === 'Punishments') renderPunishments();
+  if (name === 'Body') renderBody();
+  if (name === 'Admin') renderAdmin();
+}
+
+
+function renderWarmup() {
+  if (!state) return;
+  if (!Array.isArray(state.warmupChecks) || state.warmupChecks.length !== WARMUP_ITEMS.length) {
+    state.warmupChecks = WARMUP_ITEMS.map(() => false);
+  }
+  const doneCount = state.warmupChecks.filter(Boolean).length;
+  const allDone = doneCount === WARMUP_ITEMS.length;
+  const badge = document.getElementById('wWarmupBadge');
+  if (badge) {
+    badge.textContent = `${doneCount} / ${WARMUP_ITEMS.length}`;
+    badge.className = 'badge ' + (allDone ? 'ok' : 'warn');
+  }
+  const warmupCard = document.getElementById('wWarmupCard');
+  const mainCard = document.getElementById('wMainWorkoutCard');
+  if (warmupCard) warmupCard.classList.toggle('hidden', allDone);
+  if (mainCard) mainCard.classList.toggle('hidden', !allDone);
+
+  const rollSetsBox = document.getElementById('wRollSetsBox');
+  const activeBox = document.getElementById('wActiveWorkoutBox');
+  const completeBox = document.getElementById('wSessionCompleteBox');
+  const target = Number(state.setsTarget) || 0;
+  const done = Number(state.setsToday) || 0;
+  const hasTarget = target > 0;
+  const sessionFinished = hasTarget && done >= target;
+  if (rollSetsBox) rollSetsBox.classList.toggle('hidden', hasTarget);
+  if (activeBox) activeBox.classList.toggle('hidden', !hasTarget || sessionFinished);
+  if (completeBox) completeBox.classList.toggle('hidden', !sessionFinished);
+
+  const list = document.getElementById('wWarmupList');
+  if (!list) return;
+  list.innerHTML = WARMUP_ITEMS.map((item, idx) => `
+    <div class="check-item ${state.warmupChecks[idx] ? 'done' : ''}">
+      <div class="check-item-row">
+        <label>
+          <input type="checkbox" ${state.warmupChecks[idx] ? 'checked' : ''} onchange="toggleWarmup(${idx})" />
+          <span>${item.text}</span>
+        </label>
+        <button type="button" class="more-btn" onclick="toggleMore('wm_${item.id}', this)">more ▸</button>
+      </div>
+      <div class="more-panel" id="wm_${item.id}"><strong>How to perform:</strong> ${item.how}</div>
+    </div>
+  `).join('');
+}
+
+function rollSetsDieV() {
+  const tier = Math.min(4, Math.max(1, Number(state.tier) || 1));
+  const val = Math.floor(Math.random() * 6) + 1;
+  let sets = 3;
+  if (tier === 1) sets = val <= 3 ? 3 : 4;
+  else if (tier === 2) sets = val <= 2 ? 3 : (val <= 4 ? 4 : 5);
+  else sets = val === 1 ? 3 : (val <= 3 ? 4 : (val <= 5 ? 5 : 6));
+  state.setsTarget = sets;
+  safeSet(JSON.stringify(state));
+  renderAll();
+  toast(`Die V rolled ${val}: ${sets} sets today!`);
+}
+
+function resetSession() {
+  state.warmupChecks = WARMUP_ITEMS.map(() => false);
+  state.setsTarget = 0;
+  state.setsToday = 0;
+  state.setsFailed = 0;
+  state.currentSetItems = [];
+  state.currentSetChecks = [];
+  state.lastRewardText = '';
+  safeSet(JSON.stringify(state));
+  const rr = document.getElementById('wRewardResult');
+  if (rr) { rr.classList.add('hidden'); rr.textContent = ''; }
+  renderAll();
+  toast('Session reset to warm-up');
+}
+
+function getPunishmentEntry(roll) {
+  const tier = Math.min(4, Math.max(1, Number(state.tier) || 1));
+  const plugHrs = [4, 8, 16, 32][tier - 1];
+  const clothesHrs = [24, 48, 96, 192][tier - 1];
+  const plaps = [25, 50, 100, 200][tier - 1];
+  const cOn = Boolean(state.chastity);
+  const item1Label = cOn ? `${plaps} Plaps` : 'Chastity 4 hours';
+  const sleepGear = cOn ? 'plug & sissy lingerie' : 'cage, plug & sissy lingerie';
+  const entries = {
+    1: { label: item1Label, plaps: cOn ? plaps : 0, chastityHrs: cOn ? 0 : 4, plugHrs: 0, clothesHrs: 0, sleep: '' },
+    2: { label: `Butt Plug ${plugHrs} hours`, plaps: 0, chastityHrs: 0, plugHrs: plugHrs, clothesHrs: 0, sleep: '' },
+    3: { label: `Sissy Clothes ${clothesHrs} hours`, plaps: 0, chastityHrs: 0, plugHrs: 0, clothesHrs: clothesHrs, sleep: '' },
+    4: { label: `${item1Label} + Butt Plug ${plugHrs} hours`, plaps: cOn ? plaps : 0, chastityHrs: cOn ? 0 : 4, plugHrs: plugHrs, clothesHrs: 0, sleep: '' },
+    5: { label: `${item1Label} + Butt Plug ${plugHrs} hours + Sissy Clothes ${clothesHrs} hours`, plaps: cOn ? plaps : 0, chastityHrs: cOn ? 0 : 4, plugHrs: plugHrs, clothesHrs: clothesHrs, sleep: '' },
+    6: { label: `${item1Label} + Butt Plug ${plugHrs} hours + Sissy Clothes ${clothesHrs} hours + sleep in ${sleepGear}`, plaps: cOn ? plaps : 0, chastityHrs: cOn ? 0 : 4, plugHrs: plugHrs, clothesHrs: clothesHrs, sleep: `Sleep in ${sleepGear}` }
+  };
+  return entries[roll] || entries[1];
+}
+
+function getPunishmentText(roll) {
+  return getPunishmentEntry(roll).label;
+}
+
+function formatHMS(totalSec) {
+  const s = Math.max(0, Math.floor(totalSec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function ensurePunishState() {
+  if (!state.pTimers || typeof state.pTimers !== 'object') {
+    state.pTimers = {
+      plug: { remainingSec: 0, running: false, lastTickMs: null },
+      clothes: { remainingSec: 0, running: false, lastTickMs: null },
+      chastity: { remainingSec: 0, running: false, lastTickMs: null }
+    };
+  }
+  ['plug', 'clothes', 'chastity'].forEach(k => {
+    if (!state.pTimers[k]) state.pTimers[k] = { remainingSec: 0, running: false, lastTickMs: null };
+  });
+  if (typeof state.owedPlaps !== 'number') state.owedPlaps = 0;
+  if (!Array.isArray(state.punishments)) state.punishments = [];
+}
+
+function stackPunishment(sourceLabel, roll, multiplier) {
+  ensurePunishState();
+  const mult = Math.max(1, Number(multiplier) || 1);
+  const entry = getPunishmentEntry(roll);
+  const plaps = entry.plaps * mult;
+  const plugHrs = entry.plugHrs * mult;
+  const clothesHrs = entry.clothesHrs * mult;
+  const chastityHrs = entry.chastityHrs * mult;
+
+  // Automatically add new time directly onto each individual running/paused timer
+  if (plaps > 0) state.owedPlaps += plaps;
+  if (plugHrs > 0) state.pTimers.plug.remainingSec += plugHrs * 3600;
+  if (clothesHrs > 0) state.pTimers.clothes.remainingSec += clothesHrs * 3600;
+  if (chastityHrs > 0) state.pTimers.chastity.remainingSec += chastityHrs * 3600;
+
+  state.punishments.unshift({
+    id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    createdAt: todayISO(),
+    source: `${sourceLabel} → Die X=${roll} (×${mult})`,
+    plaps, plugHrs, clothesHrs, chastityHrs,
+    sleep: entry.sleep,
+    status: 'logged'
+  });
+  safeSet(JSON.stringify(state));
+}
+
+function syncPunishmentTimers() {
+  if (!state) return;
+  ensurePunishState();
+  const now = Date.now();
+  let changed = false;
+  ['plug', 'clothes', 'chastity'].forEach(k => {
+    const t = state.pTimers[k];
+    if (t.running && t.lastTickMs) {
+      const elapsed = Math.floor((now - t.lastTickMs) / 1000);
+      if (elapsed > 0) {
+        t.remainingSec = Math.max(0, t.remainingSec - elapsed);
+        t.lastTickMs = now;
+        changed = true;
+        if (t.remainingSec === 0) {
+          t.running = false;
+          t.lastTickMs = null;
+          playChimeAndVibe();
+          toast(`${k.charAt(0).toUpperCase() + k.slice(1)} timer finished!`);
         }
-      } else {
-        wakeLock = await navigator.wakeLock.request('screen');
-        if (wakeBtn) {
-          wakeBtn.textContent = 'Wake Lock: ON';
-          wakeBtn.classList.add('active');
-        }
-        wakeLock.addEventListener('release', () => {
-          wakeLock = null;
-          if (wakeBtn) {
-            wakeBtn.textContent = 'Wake Lock: OFF';
-            wakeBtn.classList.remove('active');
-          }
-        });
       }
-    } catch (e) {
-      if (wakeBtn) wakeBtn.textContent = 'Wake Lock: OFF';
     }
-  }
-  if (wakeBtn) wakeBtn.addEventListener('click', toggleWakeLock);
+  });
+  if (changed) safeSet(JSON.stringify(state));
+}
 
-  // Mailto backup reporting
-  function sendMailtoBackup() {
-    const raw = localStorage.getItem('sissy_workout_roulette_v6') || '{}';
-    let parsed = {};
-    try { parsed = JSON.parse(raw); } catch (e) {}
-    const sessions = parsed.completedSessions || 0;
-    const chastity = (parsed.chastityRuleUnlocked || parsed.reward1Removed) ? 'ACTIVE' : 'OFF';
-    const activePunish = Array.isArray(parsed.punishments)
-      ? parsed.punishments.filter(p => p.status === 'active').length
-      : 0;
-    const subject = encodeURIComponent(`SWR v2.9 Backup — ${sessions} Sessions (${new Date().toLocaleDateString()})`);
-    const body = encodeURIComponent(
-      `Sissy Workout Roulette v2.9 Backup Report\n` +
-      `==========================================\n` +
-      `Completed Sessions: ${sessions}\n` +
-      `Chastity Rule: ${chastity}\n` +
-      `Active Punishments: ${activePunish}\n\n` +
-      `JSON Snapshot (paste into Log & Backup → Import JSON):\n` +
-      raw
-    );
-    window.location.href = `mailto:haulie.amethyst@gmail.com?subject=${subject}&body=${body}`;
+function renderPunishments() {
+  if (!state) return;
+  ensurePunishState();
+  syncPunishmentTimers();
+
+  let activeCount = 0;
+  if (state.owedPlaps > 0) activeCount++;
+  ['plug', 'clothes', 'chastity'].forEach(k => {
+    const t = state.pTimers[k];
+    if (t.remainingSec > 0) activeCount++;
+    const disp = document.getElementById('ptDisp-' + k);
+    const btn = document.getElementById('ptBtn-' + k);
+    const card = document.getElementById('ptCard-' + k);
+    if (disp) disp.textContent = formatHMS(t.remainingSec);
+    if (btn) btn.textContent = t.running ? '⏸ Pause' : '▶ Start';
+    if (card) card.style.opacity = t.remainingSec > 0 ? '1' : '0.6';
+  });
+
+  const sp = document.getElementById('sumPlaps');
+  if (sp) sp.textContent = state.owedPlaps;
+  const elBadge = document.getElementById('wPunishBadge');
+  if (elBadge) elBadge.textContent = `${activeCount} Active`;
+
+  const list = document.getElementById('wPunishList');
+  if (!list) return;
+  if (state.punishments.length === 0) {
+    list.innerHTML = '<div class="muted" style="text-align:center;padding:6px 0;">No stacked rolls logged yet.</div>';
+    return;
   }
-  const m1 = document.getElementById('btnMailtoBackup');
-  const m2 = document.getElementById('btnMailtoBackupLog');
-  if (m1) m1.addEventListener('click', sendMailtoBackup);
-  if (m2) m2.addEventListener('click', sendMailtoBackup);
-})();
+  list.innerHTML = state.punishments.map(p => `
+    <div class="punish-card" style="padding:8px 10px;margin-bottom:6px;">
+      <div class="punish-header" style="margin-bottom:4px;">
+        <strong style="font-size:0.78rem;">${p.source}</strong>
+        <span class="muted" style="font-size:0.7rem;">${p.createdAt || ''}</span>
+      </div>
+      <div class="punish-tags" style="margin-bottom:0;">
+        ${p.plaps ? `<span class="p-tag">+${p.plaps} Plaps</span>` : ''}
+        ${p.plugHrs ? `<span class="p-tag">+${p.plugHrs}h Plug</span>` : ''}
+        ${p.clothesHrs ? `<span class="p-tag">+${p.clothesHrs}h Clothes</span>` : ''}
+        ${p.chastityHrs ? `<span class="p-tag">+${p.chastityHrs}h Chastity</span>` : ''}
+        ${p.sleep ? `<span class="p-tag">${p.sleep}</span>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleTypeTimer(type) {
+  ensurePunishState();
+  const t = state.pTimers[type];
+  if (!t || t.remainingSec <= 0) {
+    toast(`No time queued for ${type}`);
+    return;
+  }
+  t.running = !t.running;
+  t.lastTickMs = t.running ? Date.now() : null;
+  safeSet(JSON.stringify(state));
+  renderPunishments();
+}
+
+function clearTypeTimer(type) {
+  ensurePunishState();
+  state.pTimers[type] = { remainingSec: 0, running: false, lastTickMs: null };
+  safeSet(JSON.stringify(state));
+  renderPunishments();
+  toast(`${type.charAt(0).toUpperCase() + type.slice(1)} timer cleared!`);
+}
+
+function clearPlaps() {
+  ensurePunishState();
+  state.owedPlaps = 0;
+  safeSet(JSON.stringify(state));
+  renderPunishments();
+  toast('Owed plaps cleared!');
+}
+
+function clearCompletedPunishments() {
+  if (!state) return;
+  state.punishments = [];
+  safeSet(JSON.stringify(state));
+  renderPunishments();
+}
+
+function manualRollDieX() {
+  const roll = Math.floor(Math.random() * 6) + 1;
+  stackPunishment('Manual Roll', roll, 1);
+  renderPunishments();
+  toast(`Stacked Die X = ${roll} onto timers!`);
+}
+
+function rollRewardDieY() {
+  const pool = state.chastity ? [2, 3, 5, 6] : [1, 2, 3, 4, 5, 6];
+  const val = pool[Math.floor(Math.random() * pool.length)];
+  const labels = {
+    1: 'Cum Anyway!',
+    2: 'Vibrator Challenge (vibrator only)',
+    3: 'Cum in Panties',
+    4: 'Cum In Chastity',
+    5: 'Cum from Anal only',
+    6: 'No Cumming!'
+  };
+  let text = labels[val];
+  let reportLabel = `Session Complete — Reward Die Y=${val}: ${text}`;
+  if (val === 6) {
+    const xRoll = Math.floor(Math.random() * 6) + 1;
+    const xText = getPunishmentText(xRoll);
+    stackPunishment('Die Y=6 (No Cumming!)', xRoll, 6);
+    text = `No Cumming! → Auto Die X = ${xRoll} (×6 stacked): ${xText}`;
+    state.setsFailed = (Number(state.setsFailed) || 0) + 1;
+    reportLabel = `Session Complete — Reward Die Y=6 (No Cumming!) → Auto Die X=${xRoll}: ${xText}`;
+  } else if (state.chastity && val !== 1 && val !== 4) {
+    text += ' (must be finished in Chastity)';
+  }
+  state.lastRewardText = `Die Y = ${val}: ${text}`;
+  safeSet(JSON.stringify(state));
+  const rr = document.getElementById('wRewardResult');
+  if (rr) {
+    rr.textContent = state.lastRewardText;
+    rr.classList.remove('hidden');
+  }
+  renderAll();
+  playChimeAndVibe();
+  toast(val === 6 ? `Die Y = 6! Punishment Die X rolled!` : `Die Y rolled ${val}!`);
+  sendMailReport(reportLabel);
+}
+
+function toggleWarmup(idx) {
+  state.warmupChecks[idx] = !state.warmupChecks[idx];
+  safeSet(JSON.stringify(state));
+  renderWarmup();
+}
+
+function renderAll() {
+  if (!state) return;
+  const comp = checkCompliance(state);
+  const meas = checkMeasureDue(state);
+  document.getElementById('topTierBadge').textContent = `TIER ${state.tier}`;
+  document.getElementById('topMissedBadge').classList.toggle('hidden', !comp.missed);
+  document.getElementById('topMeasureBadge').classList.toggle('hidden', !meas.due);
+
+  const mb = document.getElementById('wMissedBanner');
+  if (comp.missed) {
+    mb.classList.remove('hidden');
+    mb.textContent = `Missed Day Flag: Last workout was ${comp.daysSince} days ago (target: ${comp.freq}×/week, max gap ${comp.maxGap} days). Log a set to clear.`;
+  } else {
+    mb.classList.add('hidden');
+  }
+
+  const wmb = document.getElementById('wMeasureBanner');
+  if (meas.due) {
+    wmb.classList.remove('hidden');
+    wmb.textContent = `Body Measurements Due: Last updated ${meas.daysSince} days ago (schedule: every ${meas.freqDays} days).`;
+  } else {
+    wmb.classList.add('hidden');
+  }
+
+  document.getElementById('wGreeting').textContent = `Ready, ${state.sissy}`;
+  document.getElementById('wTierLine').textContent = `Tier ${state.tier} • ${PRESETS[state.archetype]?.name || 'Custom'}`;
+  const cb = document.getElementById('wChastityBadge');
+  cb.textContent = state.chastity ? 'CHASTITY LOCKED' : 'OPTIONAL';
+  cb.className = 'badge ' + (state.chastity ? 'warn' : 'ok');
+
+  // Sissy-facing Goal Measurements Card on Workout tab: Waist, Hips/Butt & Goal WHR Ratio ONLY
+  document.getElementById('wGoalArchetype').textContent = (PRESETS[state.archetype]?.name || 'Custom').toUpperCase();
+  document.getElementById('wGoalWaist').textContent = `${state.goal.waist}"`;
+  document.getElementById('wGoalHip').textContent = `${state.goal.hip}"`;
+  document.getElementById('wGoalWHR').textContent = calcWHR(state.goal.waist, state.goal.hip);
+
+  if (typeof state.setsFailed !== 'number') state.setsFailed = 0;
+  document.getElementById('wSetsTarget').textContent = Number(state.setsTarget) > 0 ? state.setsTarget : '—';
+  document.getElementById('wSetsDone').textContent = state.setsToday || 0;
+  document.getElementById('wSetsFailed').textContent = state.setsFailed || 0;
+  document.getElementById('wScheduleNote').textContent =
+    `Workout: ${comp.freq} days/week • Measurements: every ${meas.freqDays} days • Last workout: ${state.lastWorkoutDate || 'None yet'}`;
+  renderWarmup();
+  renderRolledChecklist();
+  renderPunishments();
+  renderBody();
+}
+
+function renderBody() {
+  if (!state) return;
+  const meas = checkMeasureDue(state);
+  const goalUB = state.goal.ub || state.cur.ub;
+  const avg = overallProgress(state);
+
+  document.getElementById('bArchetypeBadge').textContent = (PRESETS[state.archetype]?.name || 'Custom').toUpperCase();
+  document.getElementById('bHeight').textContent = fmtHeight(state.htFt, state.htIn);
+  document.getElementById('bWeight').textContent = `${state.cur.weight} lbs`;
+  document.getElementById('bWaistCur').textContent = `${state.cur.waist}"`;
+  document.getElementById('bHipCur').textContent = `${state.cur.hip}"`;
+  document.getElementById('bWHR').textContent = calcWHR(state.cur.waist, state.cur.hip);
+
+  const bmb = document.getElementById('bMeasureBanner');
+  if (meas.due) {
+    bmb.classList.remove('hidden');
+    bmb.textContent = `Measurements Due: Last recorded ${meas.daysSince} days ago (schedule: every ${meas.freqDays} days).`;
+  } else {
+    bmb.classList.add('hidden');
+  }
+
+  document.getElementById('bMeasureNote').textContent =
+    `Measurement Schedule: Every ${meas.freqDays} days • Last updated: ${state.lastMeasureDate || 'Today'}`;
+
+  // Highlighted Next Tier Unlock Targets
+  const nextGate = GATES.find(g => !(avg >= g.pct && state.approved[g.tier])) || null;
+  const ntBadge = document.getElementById('bNextTierBadge');
+  const ntCard = document.getElementById('bNextTierCard');
+  if (nextGate) {
+    const tWaist = (state.start.waist + (state.goal.waist - state.start.waist) * nextGate.pct).toFixed(2);
+    const tHip = (state.start.hip + (state.goal.hip - state.start.hip) * nextGate.pct).toFixed(2);
+    const tWHR = calcWHR(tWaist, tHip);
+    const met = avg >= nextGate.pct;
+    ntBadge.textContent = met ? 'AWAITING MISTRESS' : `${Math.round(nextGate.pct * 100)}% GATE`;
+    ntBadge.className = 'badge ' + (met ? 'ok' : 'warn');
+    ntCard.innerHTML = `
+      <div class="grid3">
+        <div class="stat-box" style="border-color:rgba(255,79,163,0.45);"><div class="stat-val pink">${tWaist}"</div><div class="stat-lbl">Target Waist</div></div>
+        <div class="stat-box" style="border-color:rgba(255,79,163,0.45);"><div class="stat-val pink">${tHip}"</div><div class="stat-lbl">Target Hips</div></div>
+        <div class="stat-box" style="border-color:rgba(255,79,163,0.45);"><div class="stat-val pink">${tWHR}</div><div class="stat-lbl">Target WHR</div></div>
+      </div>
+      <div class="note" style="margin-top:8px;"><strong>${nextGate.label}:</strong> ${met ? 'Measurements met — waiting for Mistress approval.' : `Currently at ${Math.round(avg * 100)}% overall progress toward the ${Math.round(nextGate.pct * 100)}% checkpoint.`}</div>`;
+  } else {
+    ntBadge.textContent = 'ALL UNLOCKED';
+    ntBadge.className = 'badge ok';
+    ntCard.innerHTML = `<div class="note" style="border-color:rgba(56,229,157,0.45);background:rgba(56,229,157,0.12);color:#b7f7d8;">All Tier Gate checkpoints unlocked and approved!</div>`;
+  }
+
+  // US Bra Size Estimate
+  document.getElementById('bBraNow').textContent = calcUSbra(state.cur.ub, state.cur.bust);
+  document.getElementById('bBraGoal').textContent = calcUSbra(goalUB, goalUB + state.goal.bustDiff);
+  document.getElementById('bBustDetail').textContent =
+    `Under Bust: ${state.cur.ub}" → ${goalUB}" • Bust: ${state.cur.bust}" • Target Diff: +${state.goal.bustDiff}"`;
+
+  // All Measurement Progress Bars
+  const wtPct = Math.round(pctProgress(state.start.weight, state.cur.weight, state.goal.weight) * 100);
+  const wPct = Math.round(pctProgress(state.start.waist, state.cur.waist, state.goal.waist) * 100);
+  const hPct = Math.round(pctProgress(state.start.hip, state.cur.hip, state.goal.hip) * 100);
+  const ubPct = Math.round(pctProgress(state.start.ub, state.cur.ub, goalUB) * 100);
+  const bPct = Math.round(pctProgress(state.start.bust - state.start.ub, state.cur.bust - state.cur.ub, state.goal.bustDiff) * 100);
+
+  document.getElementById('bBars').innerHTML = [
+    ['Weight', `${state.cur.weight} lbs → ${state.goal.weight} lbs`, wtPct, false],
+    ['Waist (Tier Gate)', `${state.cur.waist}" → ${state.goal.waist}"`, wPct, true],
+    ['Hips / Butt (Tier Gate)', `${state.cur.hip}" → ${state.goal.hip}"`, hPct, true],
+    ['Under Bust', `${state.cur.ub}" → ${goalUB}"`, ubPct, false],
+    ['Bust − Under Bust', `+${(state.cur.bust - state.cur.ub).toFixed(2)}" → +${state.goal.bustDiff}"`, bPct, false]
+  ].map(([lbl, sub, pct, isGate]) => `
+    <div style="margin-bottom:8px;">
+      <div class="row" style="justify-content:space-between;font-size:0.82rem;"><strong class="${isGate ? 'pink' : ''}">${lbl}</strong><span>${sub} (${pct}%)</span></div>
+      <div class="bar-bg"><div class="bar-fill ${pct >= 100 ? 'ok' : ''}" style="width:${pct}%"></div></div>
+    </div>`).join('');
+
+  document.getElementById('bGates').innerHTML = GATES.map(g => {
+    const met = avg >= g.pct;
+    const app = !!state.approved[g.tier];
+    const unlocked = met && app;
+    const isNext = nextGate && nextGate.tier === g.tier;
+    return `<div class="gate-row ${unlocked ? 'unlocked' : ''}" ${isNext ? 'style="border-color:rgba(255,79,163,0.65);background:rgba(255,79,163,0.10);"' : ''}>
+      <div><strong>${g.label}</strong> <span class="muted">(${Math.round(g.pct * 100)}%)</span></div>
+      <span class="badge ${unlocked ? 'ok' : (met ? 'warn' : '')}">${unlocked ? 'UNLOCKED' : (met ? 'AWAITING MISTRESS' : (isNext ? 'NEXT GATE' : 'LOCKED'))}</span>
+    </div>`;
+  }).join('');
+
+  const h = state.hrt;
+  document.getElementById('bHRT').innerHTML =
+    `<div><strong>Estrogen:</strong> ${h.eDose} ${h.eUnit} • ${h.eRoute} • ${h.eSched}</div>
+     <div style="margin-top:4px;"><strong>Progesterone:</strong> ${h.pDose} ${h.pUnit} • ${h.pRoute} • ${h.pSched}</div>`;
+}
+
+/* ---------- Admin ---------- */
+async function unlockAdmin() {
+  const hash = await sha256Hex(document.getElementById('aLoginPass').value);
+  if (hash === state.passHash) {
+    adminUnlocked = true;
+    document.getElementById('aLoginPass').value = '';
+    renderAdmin();
+    toast('Admin unlocked');
+  } else {
+    toast('Incorrect password');
+  }
+}
+function lockAdmin() { adminUnlocked = false; renderAdmin(); }
+
+function renderAdmin() {
+  document.getElementById('adminLockCard').classList.toggle('hidden', adminUnlocked);
+  document.getElementById('adminPanel').classList.toggle('hidden', !adminUnlocked);
+  if (!adminUnlocked) return;
+
+  document.getElementById('aHtFt').value = state.htFt;
+  document.getElementById('aHtIn').value = state.htIn;
+  document.getElementById('aHtNote').textContent =
+    `Height Modifier: ${heightFactor(state.htFt, state.htIn).toFixed(3)}× (calibrated at 5'6" = 1.00×)`;
+
+  document.getElementById('aWCur').value = state.cur.weight;
+  document.getElementById('aWaistCur').value = state.cur.waist;
+  document.getElementById('aHipCur').value = state.cur.hip;
+  document.getElementById('aUBCur').value = state.cur.ub;
+  document.getElementById('aBustCur').value = state.cur.bust;
+  const goalUB = state.goal.ub || state.cur.ub;
+  document.getElementById('aBraSummary').textContent =
+    `Current Bra: ${calcUSbra(state.cur.ub, state.cur.bust)} • Goal Bra: ${calcUSbra(goalUB, goalUB + state.goal.bustDiff)}`;
+
+  document.getElementById('aWGoal').value = state.goal.weight;
+  document.getElementById('aWaistGoal').value = state.goal.waist;
+  document.getElementById('aHipGoal').value = state.goal.hip;
+  document.getElementById('aUBGoal').value = goalUB;
+  document.getElementById('aBustDiffGoal').value = state.goal.bustDiff;
+
+  document.getElementById('aFreq').value = state.workoutFreq || 3;
+  document.getElementById('aMeasureFreq').value = state.measureFreqDays || 14;
+  document.getElementById('aEmail').value = state.email || '';
+  document.getElementById('aChastity').value = state.chastity ? 'on' : 'off';
+
+  document.getElementById('aEDose').value = state.hrt.eDose;
+  document.getElementById('aEUnit').value = state.hrt.eUnit;
+  document.getElementById('aERoute').value = state.hrt.eRoute;
+  document.getElementById('aESched').value = state.hrt.eSched;
+  document.getElementById('aPDose').value = state.hrt.pDose;
+  document.getElementById('aPUnit').value = state.hrt.pUnit;
+  document.getElementById('aPRoute').value = state.hrt.pRoute;
+  document.getElementById('aPSched').value = state.hrt.pSched;
+
+  const bimboWrap = document.getElementById('aBimboDiffWrap');
+  bimboWrap.classList.toggle('hidden', state.archetype !== 'bimbo');
+  document.getElementById('aBimboDiff').value = Math.max(6, Math.min(25, state.goal.bustDiff));
+  document.getElementById('aBimboDiffLbl').textContent = `+${document.getElementById('aBimboDiff').value}"`;
+
+  renderPresetGrid('aPresetGrid', state.archetype, (key) => {
+    state.archetype = key;
+    applyPresetToInputs('a', key, document.getElementById('aHtFt').value, document.getElementById('aHtIn').value);
+    renderAdmin();
+  });
+
+  const avg = overallProgress(state);
+  document.getElementById('aGates').innerHTML = GATES.map(g => {
+    const met = avg >= g.pct;
+    const app = !!state.approved[g.tier];
+    return `<div class="gate-row">
+      <div><strong>${g.label}</strong> (${Math.round(g.pct * 100)}%) — ${met ? 'Metric Met' : Math.round(avg * 100) + '%'}</div>
+      <button class="btn sm ${app ? 'ok' : 'secondary'}" style="width:auto;" onclick="toggleGate(${g.tier})">
+        ${app ? 'Approved ✓' : 'Approve'}
+      </button>
+    </div>`;
+  }).join('');
+}
+
+function toggleGate(tier) {
+  state.approved[tier] = !state.approved[tier];
+  let highest = 1;
+  const avg = overallProgress(state);
+  GATES.forEach(g => { if (avg >= g.pct && state.approved[g.tier]) highest = Math.max(highest, Math.min(4, g.tier)); });
+  state.tier = highest;
+  safeSet(JSON.stringify(state));
+  renderAdmin();
+  renderAll();
+  toast(`Tier ${tier} approval updated`);
+}
+
+function saveAdmin() {
+  state.htFt = Number(document.getElementById('aHtFt').value);
+  state.htIn = Number(document.getElementById('aHtIn').value);
+  state.cur = {
+    weight: Number(document.getElementById('aWCur').value),
+    waist: Number(document.getElementById('aWaistCur').value),
+    hip: Number(document.getElementById('aHipCur').value),
+    ub: Number(document.getElementById('aUBCur').value),
+    bust: Number(document.getElementById('aBustCur').value)
+  };
+  state.goal = {
+    weight: Number(document.getElementById('aWGoal').value),
+    waist: Number(document.getElementById('aWaistGoal').value),
+    hip: Number(document.getElementById('aHipGoal').value),
+    ub: Number(document.getElementById('aUBGoal').value),
+    bustDiff: Number(document.getElementById('aBustDiffGoal').value)
+  };
+  state.workoutFreq = Number(document.getElementById('aFreq').value) || 3;
+  state.measureFreqDays = Number(document.getElementById('aMeasureFreq').value) || 14;
+  state.lastMeasureDate = todayISO();
+  state.email = document.getElementById('aEmail').value.trim();
+  state.chastity = document.getElementById('aChastity').value === 'on';
+  state.hrt = {
+    eDose: document.getElementById('aEDose').value,
+    eUnit: document.getElementById('aEUnit').value,
+    eRoute: document.getElementById('aERoute').value,
+    eSched: document.getElementById('aESched').value,
+    pDose: document.getElementById('aPDose').value,
+    pUnit: document.getElementById('aPUnit').value,
+    pRoute: document.getElementById('aPRoute').value,
+    pSched: document.getElementById('aPSched').value
+  };
+  safeSet(JSON.stringify(state));
+  renderAll();
+  renderAdmin();
+  toast('Saved & date stamped — opening backup email');
+  sendMailReport('Stats Update');
+}
+
+function factoryReset() {
+  if (!confirm('Reset all data and return to Mistress Hand-Over Setup?')) return;
+  safeDel();
+  location.reload();
+}
+
+/* ---------- Screen Wake Lock ---------- */
+let wakeLock = null;
+async function toggleWakeLock() {
+  const btn = document.getElementById('wWakeBtn');
+  if (wakeLock) {
+    try { await wakeLock.release(); } catch {}
+    wakeLock = null;
+    btn.textContent = 'Screen Wake Lock: OFF';
+    btn.className = 'btn secondary sm';
+    toast('Wake Lock released');
+    return;
+  }
+  if (!('wakeLock' in navigator)) {
+    toast('Wake Lock not supported on this browser');
+    return;
+  }
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    btn.textContent = 'Screen Wake Lock: ON';
+    btn.className = 'btn ok sm';
+    toast('Screen will stay awake');
+    wakeLock.addEventListener('release', () => {
+      wakeLock = null;
+      btn.textContent = 'Screen Wake Lock: OFF';
+      btn.className = 'btn secondary sm';
+    });
+  } catch {
+    toast('Could not activate Wake Lock');
+  }
+}
+
+/* ---------- JSON Backup & Restore ---------- */
+function getBackupPayload() {
+  return JSON.stringify(state);
+}
+
+function downloadBackupJSON() {
+  if (!state) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  a.download = `swr_v29_backup_${todayISO()}.json`;
+  a.click();
+  toast('Backup .json downloaded');
+}
+
+function importBackupJSON(evt) {
+  const file = evt.target.files && evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      if (!parsed || !parsed.passHash || !parsed.goal) {
+        toast('Invalid backup JSON file');
+        return;
+      }
+      state = parsed;
+      safeSet(JSON.stringify(state));
+      renderAll();
+      renderAdmin();
+      toast('Backup restored!');
+    } catch {
+      toast('Could not parse JSON file');
+    }
+  };
+  reader.readAsText(file);
+  evt.target.value = '';
+}
+
+/* ---------- Workout Roulette, Timer & Mailto ---------- */
+function toggleMore(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.textContent = open ? 'less ▾' : 'more ▸';
+}
+
+function renderRolledChecklist() {
+  const wrap = document.getElementById('wRolledChecklist');
+  if (!wrap || !state || !Array.isArray(state.currentSetItems) || state.currentSetItems.length === 0) {
+    if (wrap) wrap.innerHTML = '';
+    return;
+  }
+  if (!Array.isArray(state.currentSetChecks) || state.currentSetChecks.length !== state.currentSetItems.length) {
+    state.currentSetChecks = state.currentSetItems.map(() => false);
+  }
+  wrap.innerHTML = state.currentSetItems.map((text, idx) => `
+    <div class="check-item ${state.currentSetChecks[idx] ? 'done' : ''}">
+      <div class="check-item-row">
+        <label>
+          <input type="checkbox" ${state.currentSetChecks[idx] ? 'checked' : ''} onchange="toggleRolledItem(${idx})" />
+          <span>${text}</span>
+        </label>
+        <button type="button" class="more-btn" onclick="toggleMore('rc_${idx}', this)">more ▸</button>
+      </div>
+      <div class="more-panel" id="rc_${idx}"><strong>How to perform:</strong> ${getExerciseGuide(text)}</div>
+    </div>
+  `).join('');
+}
+
+function toggleRolledItem(idx) {
+  if (!Array.isArray(state.currentSetChecks)) return;
+  state.currentSetChecks[idx] = !state.currentSetChecks[idx];
+  safeSet(JSON.stringify(state));
+  renderRolledChecklist();
+}
+
+function rollWorkout() {
+  const pool = TIER_EXERCISES[Math.min(4, Math.max(1, Number(state.tier) || 1))] || TIER_EXERCISES[1];
+  const [name, sec] = pool[Math.floor(Math.random() * pool.length)];
+  const dieZ = Math.floor(Math.random() * 6) + 1;
+  lastDieZ = dieZ;
+  timerSec = sec;
+  state.currentSetItems = name.split(',').map(s => s.trim()).filter(Boolean);
+  state.currentSetChecks = state.currentSetItems.map(() => false);
+  safeSet(JSON.stringify(state));
+  document.getElementById('wExerciseName').textContent = name;
+  document.getElementById('wExerciseMeta').textContent = `Tier ${state.tier} • ${sec}s hold/reps`;
+  document.getElementById('wDieZ').textContent = dieZ;
+  updateTimerUI();
+  renderRolledChecklist();
+  document.getElementById('wAudioStatus').textContent =
+    dieZ === 6
+      ? `Audio Engine: Die Z = 6 rolled! Tier ${state.tier} hypno cue triggered.`
+      : `Audio Engine: Stand by (Die Z = ${dieZ})`;
+}
+
+function updateTimerUI() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+  const s = String(timerSec % 60).padStart(2, '0');
+  document.getElementById('wTimer').textContent = `${m}:${s}`;
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('wTimerBtn');
+  if (timerId) {
+    clearInterval(timerId); timerId = null; btn.textContent = 'Start Timer'; return;
+  }
+  btn.textContent = 'Pause';
+  timerId = setInterval(() => {
+    if (timerSec > 0) { timerSec--; updateTimerUI(); }
+    else {
+      clearInterval(timerId); timerId = null; btn.textContent = 'Start Timer';
+      playChimeAndVibe();
+      toast('Set complete!');
+    }
+  }, 1000);
+}
+
+function completeSet() {
+  state.setsToday = (Number(state.setsToday) || 0) + 1;
+  state.totalSets = (Number(state.totalSets) || 0) + 1;
+  state.lastWorkoutDate = todayISO();
+  state.currentSetItems = [];
+  state.currentSetChecks = [];
+  const target = Number(state.setsTarget) || 0;
+  const finished = target > 0 && state.setsToday >= target;
+  safeSet(JSON.stringify(state));
+  renderAll();
+  if (finished) {
+    playChimeAndVibe();
+    toast('🎉 Final set complete! Roll your Die Y reward.');
+    sendMailReport('Session Complete (All Sets Finished)');
+  } else {
+    toast(`Set ${state.setsToday}/${target || '?'} logged — opening backup email`);
+    sendMailReport('Workout Completed');
+  }
+}
+
+function giveUpPunishment() {
+  const roll = Math.floor(Math.random() * 6) + 1;
+  const result = getPunishmentText(roll);
+  stackPunishment('Gave Up Set', roll, 1);
+  state.setsFailed = (Number(state.setsFailed) || 0) + 1;
+  safeSet(JSON.stringify(state));
+  renderAll();
+  document.getElementById('wExerciseName').textContent = `Punishment: Die X = ${roll}`;
+  document.getElementById('wExerciseMeta').textContent = result;
+  toast(`Gave up! Die X = ${roll}`);
+  sendMailReport(`Give Up Punishment — Die X=${roll}: ${result}`);
+}
+
+function sendMailReport(reason = 'Check-In') {
+  const to = encodeURIComponent(state.email || '');
+  const comp = checkCompliance(state);
+  const meas = checkMeasureDue(state);
+  const subject = encodeURIComponent(`SWR v2.9 ${reason} — ${state.sissy} (${todayISO()})`);
+  const body = encodeURIComponent([
+    `Report for ${state.mistress}`,
+    `Trigger: ${reason}`,
+    `Date: ${todayISO()}`,
+    `Tier: ${state.tier}`,
+    `Sets Today: ${state.setsToday} | Total Sets: ${state.totalSets}`,
+    `Last Die Z: ${lastDieZ}`,
+    `Workout Schedule: ${comp.freq} days/week | Status: ${comp.missed ? 'MISSED DAY FLAGGED' : 'On Schedule'}`,
+    `Measurement Schedule: Every ${meas.freqDays} days | Last Measured: ${state.lastMeasureDate || 'N/A'} (${meas.due ? 'DUE' : 'Current'})`,
+    `Goal Targets: Waist ${state.goal.waist}" | Hips/Butt ${state.goal.hip}" | Goal WHR ${calcWHR(state.goal.waist, state.goal.hip)}`,
+    ``,
+    `--- JSON BACKUP (copy & save as .json to restore) ---`,
+    getBackupPayload()
+  ].join('\n'));
+  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+}
+
+function downloadICS() {
+  const [hh, mm] = (state.checkTime || '20:00').split(':');
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SWR v2.9//EN',
+    'BEGIN:VEVENT',
+    `SUMMARY:Daily Check-In for ${state.mistress}`,
+    `DTSTART:20261230T${hh}${mm}00`,
+    `DTEND:20261230T${hh}${String(Math.min(59, Number(mm)+15)).padStart(2,'0')}00`,
+    'RRULE:FREQ=DAILY',
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'daily-check-in.ics';
+  a.click();
+}
+
+/* ---------- Boot ---------- */
+window.addEventListener('DOMContentLoaded', () => {
+  const raw = safeGet();
+  if (raw) {
+    try { state = JSON.parse(raw); } catch { state = null; }
+  }
+  if (state) {
+    showApp();
+  } else {
+    document.getElementById('setupView').classList.remove('hidden');
+    initSetupListeners();
+    renderSetupStep();
+  }
+  setInterval(() => { if (state && state.pTimers && ['plug','clothes','chastity'].some(k => state.pTimers[k] && state.pTimers[k].running)) renderPunishments(); }, 1000);
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  document.getElementById('aBimboDiff').addEventListener('input', (e) => {
+    document.getElementById('aBimboDiffLbl').textContent = `+${e.target.value}"`;
+    document.getElementById('aBustDiffGoal').value = e.target.value;
+  });
+});
 </script>
-
 </body>
 </html>
