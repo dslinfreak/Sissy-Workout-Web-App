@@ -1,0 +1,25 @@
+{
+  "name": "Sissy Workout Roulette v2.9",
+  "short_name": "SWR v2.9",
+  "description": "Single-file offline-capable workout roulette and feminization tracker.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120814",
+  "theme_color": "#ff4fa3",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
